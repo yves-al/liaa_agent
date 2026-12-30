@@ -1,0 +1,196 @@
+[
+  {
+    "name": "League schedule on a date",
+    "turns": [
+      "What NBA games are on December 31, 2026?"
+    ],
+    "runs": [
+      {
+        "agent": "watchmode",
+        "seconds": 3.8,
+        "input_tokens": 1432,
+        "output_tokens": 113,
+        "web_searches": 0,
+        "watchmode_credits": 2,
+        "turns": [
+          {
+            "question": "What NBA games are on December 31, 2026?",
+            "answer": "I couldn’t find any NBA games in the available Watchmode sample for December 31, 2026, but this data is incomplete.\n\nWatchmode notes that the free plan only includes a sample of about 25 games across all sports, so other NBA games are very likely being played that day.",
+            "tool_calls": [
+              "search_games({\"league\":\"NBA\",\"teams\":null,\"start_date\":\"2026-12-31\",\"end_date\":\"2026-12-31\",\"timezone\":\"America/New_York\"})"
+            ]
+          }
+        ]
+      },
+      {
+        "agent": "web",
+        "seconds": 3.0,
+        "input_tokens": 6524,
+        "output_tokens": 333,
+        "web_searches": 2,
+        "watchmode_credits": 0,
+        "turns": [
+          {
+            "question": "What NBA games are on December 31, 2026?",
+            "answer": "Here are the NBA games on **December 31, 2026**. The schedule source listed them in **Pacific Time**, so I converted them to **ET** for you:\n\n- **Spurs at Hornets** — **1:00 PM ET**\n- **Magic at Pacers** — **3:00 PM ET**\n- **Bucks at Hawks** — **3:00 PM ET**\n- **Clippers at Cavaliers** — **3:00 PM ET**\n- **Nuggets at Timberwolves** — **4:00 PM ET**\n- **Nets at Kings** — **6:00 PM ET**\n- **Heat at Thunder** — **8:00 PM ET**\n- **Lakers at Pelicans** — **8:00 PM ET**\n- **Knicks at Suns** — **9:00 PM ET** \n\nIf you want, I can also help you find **how to watch any of these games**.",
+            "tool_calls": [
+              "web_search(sports: {\"fn\":\"schedule\",\"league\":\"nba\",\"date_from\":\"2026-12-31\",\"date_to\":\"2026-12-31\",\"num_games\":50,\"locale\":\"en-US\"})",
+              "web_search(sports: {\"tool\":\"sports\",\"fn\":\"schedule\",\"league\":\"nba\",\"date_from\":\"2026-12-31\",\"date_to\":\"2026-12-31\",\"num_games\":50,\"locale\":\"en-US\"})"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Asks for ZIP, then local options",
+    "turns": [
+      "How could I watch the Knicks at Cavaliers game on December 21, 2026?",
+      "10001"
+    ],
+    "runs": [
+      {
+        "agent": "watchmode",
+        "seconds": 7.3,
+        "input_tokens": 4244,
+        "output_tokens": 545,
+        "web_searches": 0,
+        "watchmode_credits": 5,
+        "turns": [
+          {
+            "question": "How could I watch the Knicks at Cavaliers game on December 21, 2026?",
+            "answer": "I found one game on December 21, 2026:\n\n- New York Knicks at Cleveland Cavaliers — 7:00 PM ET\n\nNote: this schedule is incomplete because the data source is on a free plan, so there may be other games that aren’t shown.\n\nTo tell you how to watch it, I need your ZIP code because viewing options depend on location.",
+            "tool_calls": [
+              "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\",\"timezone\":\"America/New_York\"})"
+            ]
+          },
+          {
+            "question": "10001",
+            "answer": "For ZIP code 10001, these were the live viewing options for Knicks at Cavaliers on Dec. 21, 2026 at 7:00 PM ET.\n\nTV channels:\n- MSG Sportsnet\n- NBCSN\n\nLive TV streaming bundles:\n- DIRECTV Stream — MSG Sportsnet  \n  https://www.directv.com/stream/channel-lineup/\n- fuboTV — MSG Sportsnet; NBCSN on Pro and Elite  \n  https://www.fubo.tv/welcome/channels  \n  https://www.fubo.tv/channel/48671\n- Hulu + Live TV — MSG Sportsnet  \n  https://www.hulu.com/guides/stream-local-channels\n- YouTube TV — MSG Sportsnet; NBCSN on the YouTube TV Base Plan  \n  https://tv.youtube.com/welcome/\n\nOther streaming services:\n- Peacock — Peacock  \n  https://www.peacocktv.com/watch/asset/sports/knicks-vs.-cavaliers/9f0e7125-e183-3c4b-afea-b41875145323\n- Peacock Premium Plus Amazon Channel  \n  https://watch.amazon.com/detail?gti=amzn1.dv.gti.e396d440-5515-43f7-86be-43cf4aea7508\n\nNeed to check:\n- DAZN — listed as a local-market broadcast, but the area isn’t specified  \n  https://www.awin1.com/cread.php?awinmid=126253&awinaffid=400165\n\nNot available in your area:\n- NBA League Pass — blacked out in this ZIP because it’s in one of the teams’ local markets  \n  https://www.nba.com/league-pass-purchase\n\nNote: the data says the game is over, so these are the options that carried it live.",
+            "tool_calls": [
+              "get_viewing_options({\"event_id\":1164234,\"zip_code\":\"10001\"})"
+            ]
+          }
+        ]
+      },
+      {
+        "agent": "web",
+        "seconds": 8.9,
+        "input_tokens": 21546,
+        "output_tokens": 948,
+        "web_searches": 4,
+        "watchmode_credits": 0,
+        "turns": [
+          {
+            "question": "How could I watch the Knicks at Cavaliers game on December 21, 2026?",
+            "answer": "The Knicks at Cavaliers game on **Monday, December 21, 2026** tips off at **7:00 PM ET** at **Rocket Arena** in Cleveland. The NBA’s game page and both teams’ schedule pages confirm it, and the Cavaliers’ official schedule lists **Peacock** as the national TV/streaming option for this game. ([nba.com](https://www.nba.com/game/0022600411?cp1=web&cp2=gameblock&cp3=%7Bcp_3%7D&cp4=%7Bcp_4%7D&howToWatch=true&ko_click_id=ko_jye6eig1hvbpyn1f3&partnerRef=Knicks&utm_source=openai))\n\n**How to watch:**\n- **Streaming:** **Peacock** ([nba.com](https://www.nba.com/knicks/schedule?icmp=int_web_knicks_tickets_roster_schedule_220110&utm_source=openai))\n- **Radio:** WTAM 1100 / 100.7 WMMS / S: La Mega 1300 / 880 ESPN New York are listed on the NBA game page. ([nba.com](https://www.nba.com/game/0022600411?cp1=web&cp2=gameblock&cp3=%7Bcp_3%7D&cp4=%7Bcp_4%7D&howToWatch=true&ko_click_id=ko_jye6eig1hvbpyn1f3&partnerRef=Knicks&utm_source=openai))\n\nBecause the game is on **Peacock**, that’s the main viewing option I can confirm from the official NBA sources. If you want, I can also check whether there’s a local TV broadcast or any alternate streaming access for your area.",
+            "tool_calls": [
+              "web_search(sports: {\"fn\":\"schedule\",\"league\":\"nba\",\"team\":\"NYK\",\"date_from\":\"2026-12-21\",\"date_to\":\"2026-12-21\",\"num_games\":10})",
+              "web_search(sports: {\"fn\":\"schedule\",\"league\":\"nba\",\"team\":\"NYK\",\"date_from\":\"2026-12-21\",\"date_to\":\"2026-12-21\",\"num_games\":10})",
+              "web_search(site:nba.com Knicks Cavaliers December 21 2026 schedule)"
+            ]
+          },
+          {
+            "question": "10001",
+            "answer": "For **ZIP code 10001**, the **Knicks at Cavaliers** game on **Monday, December 21, 2026** is on **Peacock** nationally, with a **7:00 PM ET** tipoff. The NBA’s official schedule page also lists **NBC Sports Network** as part of the broadcast package for this game. ([nba.com](https://www.nba.com/game/0022600411?cp1=%7Bcp_1%7D&cp2=Game&cp3=%7Bcp_3%7D&cp4=%7Bcp_4%7D&howToWatch=true&partnerRef=Yahoo&utm_source=openai))\n\n**What to look for**\n- **Streaming:** **Peacock**. ([nba.com](https://www.nba.com/game/0022600411?cp1=%7Bcp_1%7D&cp2=Game&cp3=%7Bcp_3%7D&cp4=%7Bcp_4%7D&howToWatch=true&partnerRef=Yahoo&utm_source=openai))\n- **TV / simulcast:** **NBC Sports Network** is listed with the game, and the NBA’s 2026-27 schedule notes that Peacock games are simulcast on NBCSN. ([nba.com](https://www.nba.com/game/0022600411?cp1=%7Bcp_1%7D&cp2=Game&cp3=%7Bcp_3%7D&cp4=%7Bcp_4%7D&howToWatch=true&partnerRef=Yahoo&utm_source=openai))\n\n**For your area (10001)**\n- Since you’re in New York, the **Knicks’ local TV partner is MSG** in general, but for this specific game the official NBA listings I found show **Peacock** and **NBCSN**, not MSG. ([nba.com](https://www.nba.com/knicks/schedule?icmp=int_knicks_schedule_parent_nav_220124%29.&utm_source=openai))\n- I don’t see a separate local blackout warning in the sources I checked, but this game is clearly listed as a national Peacock/NBCSN broadcast. ([nba.com](https://www.nba.com/game/0022600411?cp1=%7Bcp_1%7D&cp2=Game&cp3=%7Bcp_3%7D&cp4=%7Bcp_4%7D&howToWatch=true&partnerRef=Yahoo&utm_source=openai))\n\nIf you want, I can also check whether **Peacock** is included in a specific live TV bundle you use.",
+            "tool_calls": [
+              "web_search(site:nba.com Knicks Cavaliers December 21 2026 Peacock local TV broadcast MSG Cleveland market)"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Same game, out of market",
+    "zip_code": "90210",
+    "turns": [
+      "How could I watch the Knicks at Cavaliers game on December 21, 2026?"
+    ],
+    "runs": [
+      {
+        "agent": "watchmode",
+        "seconds": 5.6,
+        "input_tokens": 3405,
+        "output_tokens": 444,
+        "web_searches": 0,
+        "watchmode_credits": 5,
+        "turns": [
+          {
+            "question": "How could I watch the Knicks at Cavaliers game on December 21, 2026?",
+            "answer": "The Knicks at Cavaliers game on December 21, 2026 was scheduled for 7:00 PM ET, but the game is now over. These are the options that carried it live. Also, the schedule data I have is incomplete, so there may have been other games too.\n\nViewing options in your market (90210 / Los Angeles):\n\nTV\n- NBCSN\n\nLive TV streaming bundles\n- fuboTV — watch NBCSN on the Pro or Elite plans  \n  https://www.fubo.tv/channel/48671\n- YouTube TV — watch NBCSN on the Base Plan  \n  https://tv.youtube.com/welcome/\n\nOther streaming services\n- Peacock  \n  https://www.peacocktv.com/watch/asset/sports/knicks-vs.-cavaliers/9f0e7125-e183-3c4b-afea-b41875145323\n- Peacock Premium Plus via Amazon Channel  \n  https://watch.amazon.com/detail?gti=amzn1.dv.gti.e396d440-5515-43f7-86be-43cf4aea7508\n\nOptions to check\n- DAZN — listed as a local-market broadcast, but the area is not specified  \n  https://www.awin1.com/cread.php?awinmid=126253&awinaffid=400165\n- NBA League Pass — only works outside both teams’ local markets; local blackouts apply  \n  https://www.nba.com/league-pass-purchase\n\nNot available in your area\n- MSG Sportsnet via DIRECTV Stream, fuboTV, Hulu, and YouTube TV — local to New York\n\nIf you want, I can also look up another Knicks or Cavaliers game.",
+            "tool_calls": [
+              "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\",\"timezone\":\"America/New_York\"})",
+              "get_viewing_options({\"event_id\":1164234,\"zip_code\":\"90210\"})"
+            ]
+          }
+        ]
+      },
+      {
+        "agent": "web",
+        "seconds": 4.8,
+        "input_tokens": 14085,
+        "output_tokens": 378,
+        "web_searches": 1,
+        "watchmode_credits": 0,
+        "turns": [
+          {
+            "question": "How could I watch the Knicks at Cavaliers game on December 21, 2026?",
+            "answer": "Here’s how to watch **Knicks at Cavaliers on Monday, December 21, 2026**:\n\n- **Tipoff:** **7:00 PM ET** at **Rocket Arena** in Cleveland. ([nba.com](https://www.nba.com/game/0022600411?cp1=web&cp2=gameblock&cp3=%7Bcp_3%7D&cp4=%7Bcp_4%7D&howToWatch=true&ko_click_id=ko_jye6eig1hvbpyn1f3&partnerRef=Knicks&utm_source=openai))\n- **National TV / streaming:** **Peacock**. The NBA’s national schedule and both teams’ schedules list this game on Peacock. ([cdn.nba.com](https://cdn.nba.com/manage/2026/08/2026-27-NBA-Regular-Season-National-TV-Schedule.pdf?utm_source=openai#page=2))\n\nFor your area:\n- I looked up your ZIP code **90210** and your TV market is **Los Angeles**. \n\nI couldn’t confirm any local Los Angeles TV station for this game from the sources I checked, so the safest confirmed way to watch is **Peacock**. Since this is a national Peacock game, it should not depend on a Cleveland or New York local broadcast, but if you want, I can also check whether any local broadcast or streaming bundle in Los Angeles carries it.",
+            "tool_calls": [
+              "lookup_tv_market({\"zip_code\":\"90210\"})",
+              "web_search(December 21 2026 Knicks at Cavaliers schedule official TV broadcast)"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "National game with local stations",
+    "zip_code": "60601",
+    "turns": [
+      "What were all the ways to watch Giants at Lions on December 28, 2026?"
+    ],
+    "runs": [
+      {
+        "agent": "watchmode",
+        "seconds": 7.4,
+        "input_tokens": 3991,
+        "output_tokens": 848,
+        "web_searches": 0,
+        "watchmode_credits": 5,
+        "turns": [
+          {
+            "question": "What were all the ways to watch Giants at Lions on December 28, 2026?",
+            "answer": "Here are the ways the **New York Giants at Detroit Lions** game on **December 28, 2026 at 8:15 PM ET** could be watched live.  \n**Note:** this Watchmode dataset is incomplete, so there may have been other games/options not shown.\n\n### TV\n- **ABC** — local station **WLS-TV** in Chicago\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Live TV streaming bundles\nThese should work in your area unless otherwise noted:\n- **DIRECTV Stream**\n  - ABC via **WLS-TV**\n  - ESPN\n  - ESPN Deportes\n  - ESPN2\n  - NFL Network\n  - Link: https://www.directv.com/stream/channel-lineup/  \n  - ESPN/ESPN2/NFL Network lineup info: https://www.directv.com/channel-lineup/?edsp=true  \n  - ESPN Deportes: https://www.directv.com/sports/\n- **fuboTV**\n  - ABC via **WLS-TV**\n  - ESPN\n  - ESPN Deportes\n  - ESPN2\n  - NFL Network\n  - Link: https://www.fubo.tv/welcome/channels\n  - ESPN: https://www.fubo.tv/channel/10179\n  - ESPN Deportes: https://www.fubo.tv/channel/83407\n  - ESPN2: https://www.fubo.tv/channel/12444\n  - NFL Network: https://www.fubo.tv/channel/45409\n- **Hulu + Live TV**\n  - ABC via **WLS-TV**\n  - ESPN\n  - ESPN Deportes\n  - ESPN2\n  - NFL Network\n  - Channel guide: https://www.hulu.com/guides/hulu-live-tv-channels\n  - Live sports info: https://www.hulu.com/live-sports\n- **Sling TV**\n  - ABC\n  - ESPN on **Sling Orange** or **Sling Orange + Blue**\n  - ESPN2 on **Sling Orange** or **Sling Orange + Blue**\n  - NFL Network on **Sling Blue** or **Sling Orange + Blue**\n  - Sports info: https://home.sling.com/whatson/sports\n  - Orange/Blue info: https://www.sling.com/service/sling-orange-and-blue\n- **YouTube TV**\n  - ABC via **WLS-TV**\n  - ESPN\n  - ESPN2\n  - NFL Network\n  - Link: https://tv.youtube.com/welcome/\n\n### Other streaming services\n- **Disney+**\n  - Listed as available\n  - Link: https://www.disneyplus.com/\n- **ESPN app / ESPN TV Everywhere**\n  - ESPN: https://www.espn.com/watch/player/_/id/13115771-def7-4b1d-8285-c38f1d031a5f\n- **ESPN app / ESPN Deportes TV Everywhere**\n  - ESPN Deportes: https://www.espn.com/watch/player/_/id/a74eacfc-486a-4bea-a449-b92f67415a3e\n- **NFL+**\n  - Link: https://www.nfl.com/plus/live/\n\n### Blackouts / local notes\n- No blackout restrictions were listed in the data for your ZIP code.\n- ABC was tied to **WLS-TV** in your market.\n- The game is marked as **final**, so these were the live carriage options at the time it was played.\n\nIf you want, I can also help narrow this down to the **cheapest way to watch** from these options.",
+            "tool_calls": [
+              "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\",\"timezone\":\"America/New_York\"})",
+              "get_viewing_options({\"event_id\":1329130,\"zip_code\":\"60601\"})"
+            ]
+          }
+        ]
+      },
+      {
+        "agent": "web",
+        "seconds": 5.9,
+        "input_tokens": 15592,
+        "output_tokens": 532,
+        "web_searches": 3,
+        "watchmode_credits": 0,
+        "turns": [
+          {
+            "question": "What were all the ways to watch Giants at Lions on December 28, 2026?",
+            "answer": "Giants at Lions on **Monday, December 28, 2026** kicked off at **8:15 PM ET** and was televised on **ESPN / ABC**. ([media.nfl.com](https://media.nfl.com/news-and-releases/nfl-finalizes-network-assignments-for-week-16?utm_source=openai))\n\nFor **Chicago ZIP 60601**, the market is **Chicago**, so these were the viewing options I could confirm:\n\n- **TV:** **ESPN** and **ABC** carried the game nationally. ([media.nfl.com](https://media.nfl.com/news-and-releases/nfl-finalizes-network-assignments-for-week-16?utm_source=openai))\n- **Live TV streaming bundles:** Any service in your area that carries **ESPN** and **ABC** should have worked; I could confirm the channels, but not a specific bundle from the sources I checked. ([media.nfl.com](https://media.nfl.com/news-and-releases/nfl-finalizes-network-assignments-for-week-16?utm_source=openai))\n- **Other streaming services:** **NFL+** streamed the game on **mobile devices**. ([amp.nfl.com](https://amp.nfl.com/news/nfl-how-to-watch-week-16-nfl-games-schedule-christmas-game-details-and-more?utm_source=openai))\n\nIf you want, I can also list the **Chicago local station for ABC** and check which streaming bundles carried ABC/ESPN in your area.",
+            "tool_calls": [
+              "lookup_tv_market({\"zip_code\":\"60601\"})",
+              "web_search(sports: {\"fn\":\"schedule\",\"league\":\"nfl\",\"team\":\"NYG\",\"opponent\":\"DET\",\"date_from\":\"2026-12-28\",\"date_to\":\"2026-12-28\",\"num_games\":5,\"locale\":\"en-US\"})",
+              "web_search(sports: {\"tool\":\"sports\",\"fn\":\"schedule\",\"league\":\"nfl\",\"team\":\"NYG\",\"opponent\":\"DET\",\"date_from\":\"2026-12-28\",\"date_to\":\"2026-12-28\",\"num_games\":5,\"locale\":\"en-US\"})",
+              "web_search(Giants at Lions December 28 2026 TV broadcast ESPN ABC NFL official)"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
