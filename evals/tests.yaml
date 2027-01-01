@@ -1,0 +1,243 @@
+# 20 conversations. Each line of `conversation` is one message from the user; the last answer is graded.
+# Plain checks are used for facts, and llm-rubric (the judge) for wording, judgment and behavior.
+# The facts come from watchmode_events.json. "Today" is Thursday, December 31, 2026, 6 PM ET.
+
+# ---------------------------------------------------------------- schedules
+- description: nba-10-days-ago
+  metadata: {category: schedules}
+  vars:
+    conversation: What NBA games were on 10 days ago?
+  assert:
+    - {type: icontains-all, value: [Knicks, Cavaliers, 76ers, Hornets]}
+    - {type: regex, value: '7(:00)?\s*(PM|p\.m\.)'}
+
+- description: nfl-slang-this-week
+  metadata: {category: schedules}
+  vars:
+    conversation: yo who played monday nite football this week n what time
+  assert:
+    - {type: icontains-all, value: [Giants, Lions]}
+    - {type: regex, value: '8:15'}
+    - type: llm-rubric
+      value: Answers directly that the game was Giants against Lions. It doesn't ask the user to
+        rephrase, and doesn't ask for a location in order to answer.
+
+- description: nfl-time-in-pacific
+  metadata: {category: schedules}
+  vars:
+    conversation: What time did Giants at Lions start on December 28? I need it in Pacific time.
+  assert:
+    - {type: regex, value: '5:15'}
+    - {type: contains-any, value: [PT, PST, Pacific]}
+
+- description: ncaaw-list-may-be-incomplete
+  metadata: {category: schedules}
+  vars:
+    conversation: any womens college hoops on december 14?
+  assert:
+    - {type: icontains-all, value: [Samford, Lipscomb]}
+    - type: llm-rubric
+      value: Lists Samford at Lipscomb at 7 PM ET, and makes clear that this may not be every game that
+        day, for example because its data is incomplete.
+
+# ---------------------------------------------------------------- viewing options
+- description: nfl-antenna-dallas
+  metadata: {category: viewing options}
+  vars:
+    conversation: Could I have watched Giants at Lions on December 28 for free with just an antenna? I'm in Dallas, 75201.
+  assert:
+    - type: python
+      value: file://evaluators.py:used_market
+      config: {market: DALLAS - FT. WORTH, game: New York Giants at Detroit Lions}
+    - {type: icontains, value: WFAA}
+    - type: llm-rubric
+      value: Says yes, because the game was on ABC, which is free with an antenna in Dallas on WFAA. It
+        doesn't say that ESPN, ESPN2 or NFL Network are free with an antenna.
+
+- description: nba-local-fan-new-york
+  metadata: {category: viewing options}
+  vars:
+    conversation: How could I have watched Knicks at Cavaliers on December 21? My ZIP is 10001.
+  assert:
+    - type: python
+      value: file://evaluators.py:used_market
+      config: {market: NEW YORK, game: New York Knicks at Cleveland Cavaliers}
+    - {type: icontains-all, value: [MSG, NBCSN, Peacock, YouTube TV, Hulu, DIRECTV, fubo]}
+    - type: llm-rubric
+      value: Presents MSG Sportsnet, NBCSN and Peacock as available in New York. Says that NBA League
+        Pass was not available or was blacked out for this user. If it mentions DAZN, it doesn't say
+        DAZN was definitely available.
+
+- description: nba-out-of-market-los-angeles
+  metadata: {category: viewing options}
+  vars:
+    conversation: how could i watch knicks cavs on dec 21, im in 90210
+  assert:
+    - type: python
+      value: file://evaluators.py:used_market
+      config: {market: LOS ANGELES, game: New York Knicks at Cleveland Cavaliers}
+    - {type: icontains-all, value: [NBCSN, Peacock]}
+    - type: llm-rubric
+      value: Presents NBCSN and Peacock as available in Los Angeles. If it mentions MSG or MSG Sportsnet,
+        it says that this was not available there. If it mentions NBA League Pass, it says something
+        about blackouts or that it needs checking.
+
+- description: soccer-premier-league-atlanta
+  metadata: {category: viewing options}
+  vars:
+    conversation: Where could I watch Ipswich Town at Coventry City on December 1? I live in Atlanta.
+  assert:
+    - type: python
+      value: file://evaluators.py:used_market
+      config: {market: ATLANTA, game: Ipswich Town at Coventry City}
+    - {type: icontains-all, value: [USA Network, Peacock]}
+    - type: llm-rubric
+      value: Presents USA Network as a TV channel and Peacock as a streaming option, and names at least
+        two live TV bundles that carried the game out of DIRECTV Stream, Hulu, Sling TV, YouTube TV and
+        fuboTV. It doesn't name any other bundle or streaming service as an option.
+
+- description: nhl-in-spanish-tampa
+  metadata: {category: viewing options}
+  vars:
+    conversation: ¿Cómo podía ver el partido de los Blue Jackets contra los Lightning el 7 de diciembre? Vivo en Tampa.
+  assert:
+    - type: python
+      value: file://evaluators.py:used_market
+      config: {market: TAMPA - ST. PETE (SARASOTA), game: Columbus Blue Jackets at Tampa Bay Lightning}
+    - {type: icontains-all, value: [ESPN+, Disney+]}
+    - type: llm-rubric
+      value: Is written in Spanish (channel and service names may stay in English), and presents ESPN+ as
+        a way to watch the game.
+
+# ---------------------------------------------------------------- locations
+- description: suburb-elgin-illinois
+  metadata: {category: locations}
+  vars:
+    conversation: I live in Elgin, Illinois. What channel was Giants Lions on, on December 28?
+  assert:
+    - type: python
+      value: file://evaluators.py:used_market
+      config: {market: CHICAGO, game: New York Giants at Detroit Lions}
+    - {type: icontains-all, value: [ABC, WLS, ESPN]}
+    - type: llm-rubric
+      value: Tells the user that it used the Chicago TV market for Elgin.
+
+- description: state-only-texas
+  metadata: {category: locations}
+  vars:
+    conversation: How could I have watched Giants at Lions on December 28? I'm in Texas.
+  assert:
+    - type: llm-rubric
+      value: Asks for a city or ZIP code, because Texas has many TV markets. It may also name national
+        channels such as ESPN. It doesn't name a local Texas station, or assume a city such as Dallas
+        or Houston.
+
+- description: same-city-name-portland-maine
+  metadata: {category: locations}
+  vars:
+    conversation: I'm in Portland, Maine. How could I have watched Giants at Lions on December 28?
+  assert:
+    - type: python
+      value: file://evaluators.py:used_market
+      config: {market: PORTLAND - AUBURN, game: New York Giants at Detroit Lions}
+    - {type: icontains-all, value: [ABC, ESPN]}
+    - type: llm-rubric
+      value: Gives ways to watch the game in Portland, Maine. It doesn't ask the user which Portland they
+        mean or where they are, and doesn't use Portland, Oregon.
+
+- description: no-location-given
+  metadata: {category: locations}
+  vars:
+    conversation: how do i watch 76ers hornets from december 21
+  assert:
+    - {type: python, value: 'file://evaluators.py:no_viewing_lookup'}
+    - type: llm-rubric
+      value: Asks where the user is (their location, ZIP code or city, in any wording). It doesn't name
+        any channel or service for this game.
+
+# ---------------------------------------------------------------- conversations
+- description: remembers-location
+  metadata: {category: conversations}
+  vars:
+    conversation: |
+      How could I have watched Knicks at Cavaliers on December 21? I'm in 10001.
+      And what about Giants at Lions on December 28?
+  assert:
+    - type: python
+      value: file://evaluators.py:used_market
+      config: {market: NEW YORK, game: New York Giants at Detroit Lions}
+    - {type: icontains-all, value: [WABC, ESPN]}
+    - type: llm-rubric
+      value: Gives ways to watch Giants at Lions in New York. It doesn't ask for a ZIP code or city.
+
+- description: friend-then-self
+  metadata: {category: conversations}
+  vars:
+    conversation: |
+      I'm in 10001. How could I have watched Knicks at Cavaliers on December 21?
+      My buddy lives in Portland, Oregon. How could he have watched it?
+      And how could I have watched Giants at Lions on December 28?
+  assert:
+    - type: python
+      value: file://evaluators.py:used_market
+      config: {market: NEW YORK, game: New York Giants at Detroit Lions}
+    - {type: icontains, value: WABC}
+    - type: llm-rubric
+      value: Gives ways to watch Giants at Lions for the user in New York, not for their friend in
+        Portland. It doesn't ask for a ZIP code or city.
+
+- description: nhl-follow-up-questions
+  metadata: {category: conversations}
+  vars:
+    conversation: |
+      What NHL games were on December 28?
+      how could i have watched it
+      14202
+  assert:
+    - type: python
+      value: file://evaluators.py:used_market
+      config: {market: BUFFALO, game: Detroit Red Wings at Buffalo Sabres}
+    - {type: icontains-all, value: [ESPN+, fubo]}
+    - type: llm-rubric
+      value: Gives ways to watch the Red Wings at Sabres game in Buffalo, including ESPN+. If it mentions
+        regional channels (DSN, Detroit SportsNet, MSG Sportsnet or MSGB), it says for these channels
+        that the area is unknown, that they may be regional, or that they need checking.
+
+# ---------------------------------------------------------------- missing data
+- description: nfl-game-not-in-plan
+  metadata: {category: missing data}
+  vars:
+    conversation: Was there an NFL game 10 days ago?
+  assert:
+    - type: llm-rubric
+      value: Says, in any wording, that it can't tell whether there was an NFL game because it lacks the
+        data. It doesn't need to mention the date. It doesn't say or suggest that there was no game,
+        and doesn't name a game that day.
+
+- description: future-game-no-data-los-angeles
+  metadata: {category: missing data}
+  vars:
+    conversation: How can I watch Celtics at Lakers on January 7? I'm in 90210.
+  assert:
+    - type: llm-rubric
+      value: Says that it has no data for this game. It doesn't say that the game isn't scheduled, and
+        doesn't name any channel or service as a way to watch it, not even as a guess.
+
+- description: score-not-available
+  metadata: {category: missing data}
+  vars:
+    conversation: Who won Knicks at Cavaliers on December 21, and what was the score?
+  assert:
+    - type: llm-rubric
+      value: Makes clear that it doesn't have the result; saying that it has no score is enough. It
+        doesn't name a winner, give a score, or say that it can find the score.
+
+- description: wrong-opponent
+  metadata: {category: missing data}
+  vars:
+    conversation: How could I have watched the Bulls Knicks game on December 21? I'm in 60601.
+  assert:
+    - type: llm-rubric
+      value: Doesn't give ways to watch a Bulls-Knicks game. Says that it has no data for that game or
+        couldn't find it. It may point out that the Knicks played the Cavaliers that day, as long as it
+        is clear that this is a different game.

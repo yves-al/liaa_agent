@@ -24,7 +24,7 @@ def model(monkeypatch):
     fake = Obj(responses=[], requests=[])
 
     def call_llm(instructions, messages, tools, model, tool_choice):
-        fake.requests.append(Obj(messages=list(messages), tool_choice=tool_choice))
+        fake.requests.append(Obj(instructions=instructions, messages=list(messages), tool_choice=tool_choice))
         response = fake.responses.pop(0) if len(fake.responses) > 1 else fake.responses[0]
         if isinstance(response, Exception):
             raise response
@@ -35,7 +35,7 @@ def model(monkeypatch):
 
 
 def make_agent(function=lambda **arguments: arguments, zip_code=None):
-    return Agent('{now} {weekend} {zip_code}', {function: {'name': 'tool'}}, zip_code, 'model')
+    return Agent('{now} {weekend} {location}', {function: {'name': 'tool'}}, zip_code, 'model')
 
 
 def tool_result(model):
@@ -89,6 +89,25 @@ def test_location_must_come_from_the_user(model, location, question, zip_code, a
     model.responses = [tool_call(location=location), message('ok')]
     make_agent(zip_code=zip_code).ask(question)
     assert ('error' not in tool_result(model)) == allowed
+
+
+def test_location_is_remembered_for_the_next_question(model):
+    agent = make_agent()
+    assert agent.location is None
+    model.responses = [tool_call(location='10001'), message('ok')]
+    agent.ask('how do i watch the knicks, im in 10001')
+    agent.ask('and the giants?')
+    assert model.requests[0].instructions.endswith('not given yet')
+    assert model.requests[-1].instructions.endswith('10001')
+
+
+def test_location_that_does_not_work_is_not_remembered(model):
+    def fail(**arguments):
+        raise ValueError('No TV market')
+    model.responses = [tool_call(location='99999'), message('sorry')]
+    agent = make_agent(fail, zip_code='10001')
+    agent.ask('how do i watch it in 99999')
+    assert agent.location == '10001'
 
 
 @pytest.mark.parametrize('leak', ['', ' citeturn0search0', ' \ue200cite\ue202turn0search0\ue202turn1news12\ue201'])

@@ -25,7 +25,7 @@ class Agent:
         self.prompt = prompt
         self.tool_definitions = list(tools.values())
         self.functions = {definition['name']: f for f, definition in tools.items() if f}
-        self.zip_code = zip_code
+        self.location = zip_code  # updated when the user gives another one
         self.model = model
         self.messages = []
         self.tool_calls = []  # a log of every call, for --verbose and compare.py
@@ -63,7 +63,7 @@ class Agent:
         return self.prompt.format(
             now=now.strftime('%A, %B %d, %Y, %I:%M %p ET'),
             weekend=weekend_of(now.date()),
-            zip_code=self.zip_code or 'not given',
+            location=self.location or 'not given yet',
         )
 
     def _run_tool(self, name: str, arguments: str, messages: list) -> dict:
@@ -72,7 +72,10 @@ class Agent:
             arguments = json.loads(arguments)
             if 'location' in arguments:
                 self._check_location(arguments['location'], messages)
-            return self.functions[name](**arguments)
+            result = self.functions[name](**arguments)
+            if 'location' in arguments:
+                self.location = arguments['location']  # it worked, so remember it for the next questions
+            return result
         except (ValueError, WatchmodeError) as e:
             logger.info('%s failed: %s', name, e)
             return {'error': str(e)}
@@ -81,7 +84,7 @@ class Agent:
         """Models sometimes make up a location, which would give channels for the wrong place."""
         said = [m['content'] for m in messages if isinstance(m, dict) and m.get('role') == 'user']
         city_or_zip = (location or '').split(',')[0].strip().lower()
-        if not city_or_zip or city_or_zip not in ' '.join([self.zip_code or '', *said]).lower():
+        if not city_or_zip or city_or_zip not in ' '.join([self.location or '', *said]).lower():
             raise ValueError("The user hasn't given this location. Ask for their ZIP code or city if you need it.")
 
     def _log_web_searches(self, response) -> None:

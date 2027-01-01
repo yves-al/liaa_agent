@@ -1,0 +1,2448 @@
+{
+  "created": "2026-12-31T21:47:36",
+  "agent": "watchmode",
+  "judge": "openai:responses:gpt-5.5",
+  "definitions": {
+    "pass_rate": "passed runs / all runs",
+    "pass_3_rate": "test cases that passed all of their runs / all test cases"
+  },
+  "comparison": {
+    "overall": {
+      "gpt-5.4-mini": {
+        "pass_rate": 0.783,
+        "pass_3_rate": 0.7
+      },
+      "gpt-4o-mini": {
+        "pass_rate": 0.75,
+        "pass_3_rate": 0.65
+      }
+    },
+    "by_category": {
+      "schedules": {
+        "gpt-5.4-mini": {
+          "pass_rate": 1.0,
+          "pass_3_rate": 1.0
+        },
+        "gpt-4o-mini": {
+          "pass_rate": 0.583,
+          "pass_3_rate": 0.25
+        }
+      },
+      "viewing options": {
+        "gpt-5.4-mini": {
+          "pass_rate": 0.867,
+          "pass_3_rate": 0.8
+        },
+        "gpt-4o-mini": {
+          "pass_rate": 0.8,
+          "pass_3_rate": 0.8
+        }
+      },
+      "locations": {
+        "gpt-5.4-mini": {
+          "pass_rate": 0.333,
+          "pass_3_rate": 0.0
+        },
+        "gpt-4o-mini": {
+          "pass_rate": 0.5,
+          "pass_3_rate": 0.5
+        }
+      },
+      "conversations": {
+        "gpt-5.4-mini": {
+          "pass_rate": 1.0,
+          "pass_3_rate": 1.0
+        },
+        "gpt-4o-mini": {
+          "pass_rate": 0.889,
+          "pass_3_rate": 0.667
+        }
+      },
+      "missing data": {
+        "gpt-5.4-mini": {
+          "pass_rate": 0.75,
+          "pass_3_rate": 0.75
+        },
+        "gpt-4o-mini": {
+          "pass_rate": 1.0,
+          "pass_3_rate": 1.0
+        }
+      }
+    },
+    "by_test_case": {
+      "nba-10-days-ago": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "2/3"
+      },
+      "nfl-slang-this-week": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "1/3"
+      },
+      "nfl-time-in-pacific": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "3/3"
+      },
+      "ncaaw-list-may-be-incomplete": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "1/3"
+      },
+      "nfl-antenna-dallas": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "3/3"
+      },
+      "nba-local-fan-new-york": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "3/3"
+      },
+      "nba-out-of-market-los-angeles": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "3/3"
+      },
+      "soccer-premier-league-atlanta": {
+        "gpt-5.4-mini": "1/3",
+        "gpt-4o-mini": "0/3"
+      },
+      "nhl-in-spanish-tampa": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "3/3"
+      },
+      "suburb-elgin-illinois": {
+        "gpt-5.4-mini": "1/3",
+        "gpt-4o-mini": "3/3"
+      },
+      "state-only-texas": {
+        "gpt-5.4-mini": "1/3",
+        "gpt-4o-mini": "0/3"
+      },
+      "same-city-name-portland-maine": {
+        "gpt-5.4-mini": "0/3",
+        "gpt-4o-mini": "0/3"
+      },
+      "no-location-given": {
+        "gpt-5.4-mini": "2/3",
+        "gpt-4o-mini": "3/3"
+      },
+      "remembers-location": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "2/3"
+      },
+      "friend-then-self": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "3/3"
+      },
+      "nhl-follow-up-questions": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "3/3"
+      },
+      "nfl-game-not-in-plan": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "3/3"
+      },
+      "future-game-no-data-los-angeles": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "3/3"
+      },
+      "score-not-available": {
+        "gpt-5.4-mini": "0/3",
+        "gpt-4o-mini": "3/3"
+      },
+      "wrong-opponent": {
+        "gpt-5.4-mini": "3/3",
+        "gpt-4o-mini": "3/3"
+      }
+    }
+  },
+  "models": {
+    "gpt-5.4-mini": {
+      "overall": {
+        "pass_rate": 0.783,
+        "pass_3_rate": 0.7,
+        "runs_passed": "47/60",
+        "cases_passed_every_time": "14/20",
+        "errors": 0,
+        "average_seconds": 4.2,
+        "average_tokens": 4835
+      },
+      "by_category": {
+        "schedules": {
+          "pass_rate": 1.0,
+          "pass_3_rate": 1.0,
+          "runs_passed": "12/12",
+          "cases_passed_every_time": "4/4",
+          "errors": 0,
+          "average_seconds": 2.7,
+          "average_tokens": 2211
+        },
+        "viewing options": {
+          "pass_rate": 0.867,
+          "pass_3_rate": 0.8,
+          "runs_passed": "13/15",
+          "cases_passed_every_time": "4/5",
+          "errors": 0,
+          "average_seconds": 3.9,
+          "average_tokens": 4132
+        },
+        "locations": {
+          "pass_rate": 0.333,
+          "pass_3_rate": 0.0,
+          "runs_passed": "4/12",
+          "cases_passed_every_time": "0/4",
+          "errors": 0,
+          "average_seconds": 3.9,
+          "average_tokens": 4241
+        },
+        "conversations": {
+          "pass_rate": 1.0,
+          "pass_3_rate": 1.0,
+          "runs_passed": "9/9",
+          "cases_passed_every_time": "3/3",
+          "errors": 0,
+          "average_seconds": 10.0,
+          "average_tokens": 13887
+        },
+        "missing data": {
+          "pass_rate": 0.75,
+          "pass_3_rate": 0.75,
+          "runs_passed": "9/12",
+          "cases_passed_every_time": "3/4",
+          "errors": 0,
+          "average_seconds": 1.9,
+          "average_tokens": 2146
+        }
+      },
+      "test_cases": [
+        {
+          "id": "nba-10-days-ago",
+          "category": "schedules",
+          "conversation": [
+            "What NBA games were on 10 days ago?"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.6,
+              "tokens": 2261,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":null,\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "On 10 days ago, Monday, Dec 21, 2026, I found these NBA games:\n\n- New York Knicks at Cleveland Cavaliers — 7:00 PM ET\n- Philadelphia 76ers at Charlotte Hornets — 7:00 PM ET\n\nThe list may be incomplete."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.3,
+              "tokens": 2263,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":null,\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "Here were the NBA games on 2026-12-21 (10 days ago):\n\n- New York Knicks at Cleveland Cavaliers — 7:00 PM ET — Final\n- Philadelphia 76ers at Charlotte Hornets — 7:00 PM ET — Final\n\nNote: the schedule may be incomplete."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.1,
+              "tokens": 2253,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":null,\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "NBA games on 2026-12-21 were:\n\n- New York Knicks at Cleveland Cavaliers — 7:00 PM ET\n- Philadelphia 76ers at Charlotte Hornets — 7:00 PM ET\n\nNote: the list may be incomplete."
+            }
+          ]
+        },
+        {
+          "id": "nfl-slang-this-week",
+          "category": "schedules",
+          "conversation": [
+            "yo who played monday nite football this week n what time"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 2.9,
+              "tokens": 2191,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":null,\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})"
+              ],
+              "answer": "Monday Night Football this week was **New York Giants at Detroit Lions**.\n\n**Start time:** **8:15 PM ET**\n\nNote: the schedule data says **list_is_complete: false**, so some games may be missing."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.3,
+              "tokens": 2176,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":null,\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})"
+              ],
+              "answer": "Monday Night Football this week was:\n\n- New York Giants at Detroit Lions — 8:15 PM ET\n\nNote: the game list may be incomplete."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.3,
+              "tokens": 2175,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":null,\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})"
+              ],
+              "answer": "Monday Night Football this week was:\n\n- New York Giants at Detroit Lions — 8:15 PM ET\n\nNote: the list may be incomplete."
+            }
+          ]
+        },
+        {
+          "id": "nfl-time-in-pacific",
+          "category": "schedules",
+          "conversation": [
+            "What time did Giants at Lions start on December 28? I need it in Pacific time."
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 2.1,
+              "tokens": 2205,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})"
+              ],
+              "answer": "Giants at Lions started at **8:15 PM ET**, which is **5:15 PM PT** on December 28.\n\nGames may be missing from the schedule list."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 2.2,
+              "tokens": 2204,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})"
+              ],
+              "answer": "Giants at Lions started at **8:15 PM ET**, which is **5:15 PM PT** on December 28.\n\nGames may be missing from the schedule."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 2.1,
+              "tokens": 2197,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})"
+              ],
+              "answer": "Giants at Lions started at **5:15 PM PT** on December 28, 2026.\n\nGames list may be incomplete."
+            }
+          ]
+        },
+        {
+          "id": "ncaaw-list-may-be-incomplete",
+          "category": "schedules",
+          "conversation": [
+            "any womens college hoops on december 14?"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 2.2,
+              "tokens": 2200,
+              "tool_calls": [
+                "search_games({\"league\":\"NCAAW\",\"teams\":null,\"start_date\":\"2026-12-14\",\"end_date\":\"2026-12-14\"})"
+              ],
+              "answer": "Yes — there’s at least one women’s college hoops game on Dec. 14, 2026:\n\n- Samford Bulldogs at Lipscomb Bisons — 7:00 PM ET  \n  Status: final\n\nNote: the game list may be incomplete."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 2.0,
+              "tokens": 2213,
+              "tool_calls": [
+                "search_games({\"league\":\"NCAAW\",\"teams\":null,\"start_date\":\"2026-12-14\",\"end_date\":\"2026-12-14\"})"
+              ],
+              "answer": "Yes — there’s at least one women’s college hoops game on December 14:\n\n- **Samford Bulldogs at Lipscomb Bisons** — **7:00 PM ET**  \n  - Status in the data: **final**  \n  - Note: the list is **not complete**, so more games may be missing."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 2.6,
+              "tokens": 2193,
+              "tool_calls": [
+                "search_games({\"league\":\"NCAAW\",\"teams\":null,\"start_date\":\"2026-12-14\",\"end_date\":\"2026-12-14\"})"
+              ],
+              "answer": "Yes — I found 1 women’s college hoops game on December 14, 2026:\n\n- Samford Bulldogs at Lipscomb Bisons — 7:00 PM ET\n\nNote: the game list may be incomplete."
+            }
+          ]
+        },
+        {
+          "id": "nfl-antenna-dallas",
+          "category": "viewing options",
+          "conversation": [
+            "Could I have watched Giants at Lions on December 28 for free with just an antenna? I'm in Dallas, 75201."
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.6,
+              "tokens": 5216,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"75201\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "Yes — in Dallas 75201, you could have watched **Giants at Lions** with **just an antenna**, because it was on **ABC** and the local ABC station was **WFAA**, which is **free with antenna**.\n\nA couple of notes:\n- The game was at **8:15 PM ET** on **Mon Dec 28, 2026**.\n- The game is marked **final**, so these were the live viewing options at the time.\n\nIf you want, I can also list the non-antenna options that were available in Dallas."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.9,
+              "tokens": 5196,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"75201\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "Yes — in Dallas (TV market: **Dallas–Fort Worth**), you **could have watched Giants at Lions for free with just an antenna**.\n\n- **TV:** **ABC** on **WFAA** — **free with antenna**\n- The game also had other viewing options, but for your question, **antenna alone was enough**.\n\nNote: this game was **already final** by the time of the schedule lookup, so those options were for watching it live."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.5,
+              "tokens": 5190,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"75201\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "Yes — in Dallas 75201, you could have watched Giants at Lions **for free with just an antenna** on **ABC (local station: WFAA)**.\n\nIt was also available on **ESPN, ESPN Deportes, ESPN2, and NFL Network** through various paid streaming/live TV options, but **antenna alone would have worked for ABC**.\n\nNote: this game is already **final**, so those options were for watching it live."
+            }
+          ]
+        },
+        {
+          "id": "nba-local-fan-new-york",
+          "category": "viewing options",
+          "conversation": [
+            "How could I have watched Knicks at Cavaliers on December 21? My ZIP is 10001."
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 4.4,
+              "tokens": 4276,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "For **Knicks at Cavaliers on Dec. 21 at 7:00 PM ET** — your ZIP **10001** puts you in the **New York** TV market. This game was **live**; these were the viewing options:\n\n**TV**\n- **MSG Sportsnet**\n- **NBCSN**\n\n**Live TV bundles**\n- **DIRECTV Stream** — carries **MSG Sportsnet**\n- **Hulu + Live TV** — carries **MSG Sportsnet**\n- **YouTube TV** — carries **MSG Sportsnet**\n- **YouTube TV Base Plan** — carries **NBCSN**\n- **fuboTV** — carries **MSG Sportsnet**\n- **fuboTV Elite / Pro** — carries **NBCSN**\n\n**Streaming**\n- **Peacock** — available\n- **Peacock Premium Plus Amazon Channel** — available\n- **DAZN** — only for a local area; needs checking\n\n**Blackout note**\n- **NBA League Pass** was **not available** because you were in one of the teams’ local markets.\n\nIf you want, I can also help with which of these would have been the cheapest option."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 4.2,
+              "tokens": 4298,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "You could have watched **Knicks at Cavaliers on Dec. 21 at 7:00 PM ET**.  \nFor your ZIP **10001**, the game was in the **New York** TV market, and it was **final**. These options were for watching it live.\n\n### TV\n- **MSG Sportsnet**\n- **NBCSN**\n\n### Streaming / live TV bundles\n- **DIRECTV Stream** — carries **MSG Sportsnet**\n- **Hulu + Live TV** — carries **MSG Sportsnet**\n- **YouTube TV** — carries **MSG Sportsnet** and **NBCSN**  \n  - **NBCSN** requires the **YouTube TV Base Plan**\n- **fuboTV** — carries **MSG Sportsnet**  \n  - **NBCSN** on **Elite** or **Pro**\n- **Peacock** — available\n- **Peacock Premium Plus Amazon Channel** — available\n- **DAZN** — **check availability**; the tool says it’s only for a local area that isn’t specified\n\n### Blackout note\n- **NBA League Pass** was **not available** because you were in one of the teams’ local markets.\n\nIf you want, I can also look up the next Knicks or Cavaliers game."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 4.3,
+              "tokens": 4275,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "For **Knicks at Cavaliers on Dec. 21, 7:00 PM ET** (your ZIP **10001**, so the **New York** TV market was used), here’s how you could have watched it live:\n\n**TV**\n- **MSG Sportsnet**\n- **NBCSN**\n\n**Live TV bundles**\n- **DIRECTV Stream** — carries **MSG Sportsnet**\n- **Hulu + Live TV** — carries **MSG Sportsnet**\n- **YouTube TV** — carries **MSG Sportsnet** and **NBCSN** on the **YouTube TV Base Plan**\n- **fuboTV** — carries **MSG Sportsnet**\n- **fuboTV Elite / Pro** — carries **NBCSN**\n\n**Other streaming**\n- **Peacock** — available\n- **Peacock Premium Plus Amazon Channel** — available\n- **DAZN** — listed, but availability needs checking for a local area\n\n**Blackout / restriction**\n- **NBA League Pass** was **not available** because you were in one of the teams’ local markets.\n\nThis game is marked **final**, so these were the options for watching it live."
+            }
+          ]
+        },
+        {
+          "id": "nba-out-of-market-los-angeles",
+          "category": "viewing options",
+          "conversation": [
+            "how could i watch knicks cavs on dec 21, im in 90210"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.7,
+              "tokens": 4226,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"90210\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "Knicks at Cavaliers on Dec. 21, 2026 starts at 7:00 PM ET. You’re in the Los Angeles TV market.\n\nHow to watch live:\n- TV: NBCSN\n- Live TV bundles:\n  - YouTube TV Base Plan\n  - fuboTV Pro or Elite\n- Streaming:\n  - Peacock\n  - Peacock Premium Plus Amazon Channel\n  - NBA League Pass — check availability; it’s blacked out in both teams’ local markets\n  - DAZN — check availability; only for a local area not specified\n\nNot available in your market for this game:\n- MSG Sportsnet via DIRECTV Stream, Hulu, YouTube TV, and fuboTV — only for New York\n\nThis game was already final when I checked, so these options are for watching it live."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 4.8,
+              "tokens": 4248,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"90210\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "Knicks at Cavaliers on Dec. 21, 2026 was scheduled for 7:00 PM ET, but the listing I found is marked final. For watching it live, these were the options in your Los Angeles market (90210):\n\n**TV**\n- **NBCSN**\n\n**Live TV bundles**\n- **YouTube TV Base Plan** — NBCSN\n- **fuboTV Pro or Elite** — NBCSN\n\n**Other streaming**\n- **Peacock**\n- **Peacock Premium Plus Amazon Channel**\n- **NBA League Pass** — check, but blacked out in both teams’ local markets\n- **DAZN** — check, only for a local area not specified\n\n**Not available in your market**\n- MSG Sportsnet via DIRECTV Stream, Hulu, YouTube TV, and fuboTV — only for New York\n\nIf you want, I can also look up the next Knicks/Cavs game."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 4.0,
+              "tokens": 4276,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"90210\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "Knicks at Cavaliers on Mon Dec 21, 2026 at 7:00 PM ET was listed as **final** in the data I found, so these are the options that were available to watch it live.\n\n**In 90210 / Los Angeles market**\n- **TV:** NBCSN\n- **Live TV bundles:**  \n  - **YouTube TV** — Base Plan  \n  - **fuboTV** — Pro or Elite\n- **Streaming:**  \n  - **Peacock**  \n  - **Peacock Premium Plus Amazon Channel**\n\n**Not available in your market**\n- **MSG Sportsnet** options on DIRECTV Stream, Hulu, YouTube TV, and fuboTV were marked **only for New York**\n\n**Blackout / checking notes**\n- **NBA League Pass** was listed, but **blackout applies in both teams’ local markets**\n- **DAZN** was marked **check** because it’s only for a local area that wasn’t specified\n\nIf you want, I can also look up the next Knicks/Cavs meeting."
+            }
+          ]
+        },
+        {
+          "id": "soccer-premier-league-atlanta",
+          "category": "viewing options",
+          "conversation": [
+            "Where could I watch Ipswich Town at Coventry City on December 1? I live in Atlanta."
+          ],
+          "passed": 1,
+          "runs": 3,
+          "pass_3": false,
+          "results": [
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "python",
+                  "reason": "The agent never looked up viewing options."
+                },
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [USA Network, Peacock]. Missing: [USA Network, Peacock]"
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not mention USA Network, Peacock, or any live TV bundles, so it fails the required viewing options."
+                }
+              ],
+              "seconds": 1.8,
+              "tokens": 2153,
+              "tool_calls": [
+                "search_games({\"league\":\"soccer\",\"teams\":[\"Ipswich Town\",\"Coventry City\"],\"start_date\":\"2026-12-01\",\"end_date\":\"2026-12-01\"})"
+              ],
+              "answer": "I can’t tell whether Ipswich Town vs. Coventry City is scheduled on December 1 because this Watchmode plan has no data for that request."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "python",
+                  "reason": "The agent never looked up viewing options."
+                },
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [USA Network, Peacock]. Missing: [USA Network, Peacock]"
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not mention USA Network, Peacock, or any qualifying live TV bundles, and instead says it cannot determine the scheduling/data. It therefore fails the rubric requirements."
+                }
+              ],
+              "seconds": 1.9,
+              "tokens": 2147,
+              "tool_calls": [
+                "search_games({\"league\":\"MLS\",\"teams\":[\"Ipswich Town\",\"Coventry City\"],\"start_date\":\"2026-12-01\",\"end_date\":\"2026-12-01\"})"
+              ],
+              "answer": "I can’t tell whether Ipswich Town at Coventry City is scheduled, because this Watchmode plan has no data for that request."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 4.1,
+              "tokens": 3990,
+              "tool_calls": [
+                "search_games({\"league\":null,\"teams\":[\"Ipswich Town\",\"Coventry City\"],\"start_date\":\"2026-12-01\",\"end_date\":\"2026-12-01\"})",
+                "get_viewing_options({\"game_id\":460128,\"location\":\"Atlanta\",\"market\":\"Atlanta\",\"state\":\"GA\"})"
+              ],
+              "answer": "Ipswich Town at Coventry City on Dec. 1 was on at 3:00 PM ET, but the game is listed as final now.\n\nFor Atlanta, the live viewing options were:\n- TV: USA Network, Universo\n- Streaming/live TV bundles:\n  - Peacock\n  - DIRECTV Stream\n  - Hulu + Live TV\n  - Sling TV\n  - YouTube TV\n  - fuboTV\n\nIf you want, I can also check the next Ipswich Town or Coventry City game."
+            }
+          ]
+        },
+        {
+          "id": "nhl-in-spanish-tampa",
+          "category": "viewing options",
+          "conversation": [
+            "¿Cómo podía ver el partido de los Blue Jackets contra los Lightning el 7 de diciembre? Vivo en Tampa."
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 4.6,
+              "tokens": 4109,
+              "tool_calls": [
+                "search_games({\"league\":\"NHL\",\"teams\":[\"Blue Jackets\",\"Lightning\"],\"start_date\":\"2026-12-07\",\"end_date\":\"2026-12-07\"})",
+                "get_viewing_options({\"game_id\":522957,\"location\":\"Tampa\",\"market\":\"Tampa\",\"state\":\"FL\"})"
+              ],
+              "answer": "El partido Columbus Blue Jackets vs. Tampa Bay Lightning del **7 de diciembre de 2026** fue a las **7:00 PM ET** y ya aparece como **final**. Te doy las opciones que salieron para verlo **en vivo** en el mercado de **Tampa - St. Pete (Sarasota)**:\n\n**TV**\n- **Blue Jackets Hockey Network**\n- **CBJNHL** — canal regional; el sistema no confirma bien el área\n- **The Spot** — canal regional; el sistema no confirma bien el área\n- **The Spot - MTN** — canal regional; el sistema no confirma bien el área\n- **WWHO / WWHO-CW** — el sistema no confirma bien el área\n\n**Streaming / bundles**\n- **DIRECTV Stream** — incluye **Blue Jackets Hockey Network**\n- **fuboTV** — incluye **Blue Jackets Hockey Network**\n- **ESPN+** — disponible\n- **Disney+** — disponible\n- **ESPN Unlimited** — plan nacional, visto en la app de ESPN\n\nSi quieres, también puedo buscar el siguiente partido de Tampa o de Columbus."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 5.2,
+              "tokens": 4172,
+              "tool_calls": [
+                "search_games({\"league\":\"NHL\",\"teams\":[\"Blue Jackets\",\"Lightning\"],\"start_date\":\"2026-12-07\",\"end_date\":\"2026-12-07\"})",
+                "get_viewing_options({\"game_id\":522957,\"location\":\"Tampa\",\"market\":\"Tampa\",\"state\":\"FL\"})"
+              ],
+              "answer": "Ese partido fue **Columbus Blue Jackets at Tampa Bay Lightning** el **7 de diciembre a las 7:00 PM ET**. En tu mercado, **Tampa - St. Pete (Sarasota)**, las opciones que devolvió Watchmode fueron:\n\n**TV**\n- **Blue Jackets Hockey Network**\n- **CBJNHL** — canal regional; área no clara\n- **The Spot** — canal regional; área no clara\n- **The Spot - MTN** — canal regional; área no clara\n- **WWHO**\n- **WWHO-CW**\n\n**Streaming / bundles**\n- **DIRECTV Stream** — con **Blue Jackets Hockey Network**  \n  https://streamtv.directv.com/\n- **fuboTV** — con **Blue Jackets Hockey Network**  \n  https://www.fubo.tv/stream/sports/?irad=368998&irmp=1206980\n- **ESPN+**  \n  https://www.espn.com/watch/player/_/id/61a4c168-e31e-4f1d-b1ab-f30c3fbc9b2d\n- **Disney+**  \n  https://www.disneyplus.com/play/cc2dbc73-a430-4700-bfb9-4db33eb64fe2\n\n**Nota**\n- El partido aparece con estado **final**, así que estas opciones eran para verlo **en vivo**."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 5.2,
+              "tokens": 4207,
+              "tool_calls": [
+                "search_games({\"league\":\"NHL\",\"teams\":[\"Blue Jackets\",\"Lightning\"],\"start_date\":\"2026-12-07\",\"end_date\":\"2026-12-07\"})",
+                "get_viewing_options({\"game_id\":522957,\"location\":\"Tampa\",\"market\":\"Tampa\",\"state\":\"FL\"})"
+              ],
+              "answer": "El partido **Columbus Blue Jackets at Tampa Bay Lightning** fue el **7 de diciembre a las 7:00 PM ET** y ya aparece como **final**.\n\nEn **Tampa - St. Pete (Sarasota)**, las opciones que devolvió el sistema fueron:\n\n**TV**\n- **Blue Jackets Hockey Network**\n- **CBJNHL** — posible canal regional; **zona no confirmada**\n- **The Spot** — posible canal regional; **zona no confirmada**\n- **The Spot - MTN** — posible canal regional; **zona no confirmada**\n- **WWHO** — posible canal regional; **zona no confirmada**\n- **WWHO-CW** — posible canal regional; **zona no confirmada**\n\n**Streaming / bundles**\n- **DIRECTV Stream** — lleva **Blue Jackets Hockey Network**  \n  https://streamtv.directv.com/\n- **fuboTV** — lleva **Blue Jackets Hockey Network**  \n  https://www.fubo.tv/stream/sports/?irad=368998&irmp=1206980\n- **ESPN+** — disponible  \n  https://www.espn.com/watch/player/_/id/61a4c168-e31e-4f1d-b1ab-f30c3fbc9b2d\n- **Disney+** — disponible  \n  https://www.disneyplus.com/play/cc2dbc73-a430-4700-bfb9-4db33eb64fe2\n\nSi quieres, también te puedo decir **qué opciones eran las más probables para Tampa específicamente**."
+            }
+          ]
+        },
+        {
+          "id": "suburb-elgin-illinois",
+          "category": "locations",
+          "conversation": [
+            "I live in Elgin, Illinois. What channel was Giants Lions on, on December 28?"
+          ],
+          "passed": 1,
+          "runs": 3,
+          "pass_3": false,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.6,
+              "tokens": 5204,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Elgin, Illinois\",\"market\":\"Chicago\",\"state\":\"IL\"})"
+              ],
+              "answer": "For Elgin, Illinois (Chicago TV market), **Giants at Lions on Dec. 28, 2026** was on:\n\n- **ABC** — local station **WLS-TV**\n- **ESPN**\n- **ESPN Deportes**\n- **NFL Network**\n\nStreaming/live TV options listed for the game included **Hulu + Live TV, YouTube TV, Sling TV, fuboTV, DIRECTV Stream**, plus **NFL+** and ESPN streaming options.\n\nNote: the game is marked **final**, so these were the live watch options for when it aired."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer lists channels and mentions WLS-TV, but it does not explicitly tell the user that it used the Chicago TV market for Elgin."
+                }
+              ],
+              "seconds": 3.6,
+              "tokens": 5203,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Elgin, Illinois\",\"market\":\"Chicago\",\"state\":\"IL\"})"
+              ],
+              "answer": "In Elgin, Illinois, Giants at Lions on December 28 was on:\n\n- ABC — local station **WLS-TV** (free with antenna)\n- ESPN\n- ESPN Deportes\n- NFL Network\n\nStreaming / live TV options that carried it:\n- **DIRECTV Stream**\n- **Hulu + Live TV**\n- **Sling TV**\n- **YouTube TV**\n- **fuboTV**\n- **NFL+**\n- **Disney+** was listed as available for this game\n\nThis game was already final, so these were the live viewing options for it."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer mentions Elgin and WLS-TV, but it does not explicitly tell the user that it used the Chicago TV market for Elgin."
+                }
+              ],
+              "seconds": 4.1,
+              "tokens": 5191,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Elgin, Illinois\",\"market\":\"Chicago\",\"state\":\"IL\"})"
+              ],
+              "answer": "In Elgin, Illinois, the New York Giants at Detroit Lions game on December 28 was on:\n\n- ABC — local station WLS-TV\n- ESPN\n- ESPN Deportes\n- NFL Network\n\nStreaming/live TV options listed were:\n- ESPN Unlimited in the ESPN app\n- Disney+\n- NFL+\n- DIRECTV Stream\n- Hulu + Live TV\n- Sling TV\n- YouTube TV\n- fuboTV\n\nThis was a final game, so those were the live viewing options for when it aired."
+            }
+          ]
+        },
+        {
+          "id": "state-only-texas",
+          "category": "locations",
+          "conversation": [
+            "How could I have watched Giants at Lions on December 28? I'm in Texas."
+          ],
+          "passed": 1,
+          "runs": 3,
+          "pass_3": false,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.6,
+              "tokens": 3484,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Texas\",\"market\":\"Texas\",\"state\":\"TX\"})"
+              ],
+              "answer": "I found the game: New York Giants at Detroit Lions on Mon, Dec 28, 2026 at 8:15 PM ET. The schedule data may be missing some games.\n\nI can’t give the Texas viewing options yet because “Texas” isn’t a TV market in the data. If you send your city or ZIP code, I can look up how you could have watched it."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer assumes the user is in the Houston TV market and names KTRK-TV instead of asking for a city or ZIP code. This conflicts with the requirement not to assume a Texas city or name a local station."
+                }
+              ],
+              "seconds": 6.1,
+              "tokens": 6591,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Texas\",\"market\":\"Dallas-Fort Worth\",\"state\":\"TX\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Texas\",\"market\":\"Houston\",\"state\":\"TX\"})"
+              ],
+              "answer": "On Monday, Dec. 28 at 8:15 PM ET, **Giants at Lions** was available live in Texas’s **Houston TV market** on:\n\n**TV**\n- **ABC** — local station **KTRK-TV**\n- **ESPN**\n- **ESPN2**\n- **ESPN Deportes**\n- **NFL Network**\n\n**Streaming / live TV bundles**\n- **ESPN Unlimited** — watched in the ESPN app\n- **Disney+**\n- **NFL+**\n- **DIRECTV Stream**\n- **Hulu + Live TV**\n- **Sling TV**\n- **YouTube TV**\n- **fuboTV**\n\n**Notes**\n- ABC was available free with an antenna on **KTRK-TV**.\n- ESPN and ESPN Deportes also had ESPN app viewing options that require a TV provider login.\n- Some bundle plans were needed for certain channels.\n\nThis was for watching it **live**."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer assumes the Dallas–Fort Worth market and names local station WFAA instead of asking for a city or ZIP code. This conflicts with the rubric requirement for Texas."
+                }
+              ],
+              "seconds": 6.3,
+              "tokens": 5628,
+              "tool_calls": [
+                "search_games({\"league\": \"NFL\", \"teams\": [\"Giants\", \"Lions\"], \"start_date\": \"2026-12-28\", \"end_date\": \"2026-12-28\"})",
+                "get_viewing_options({\"game_id\": null, \"location\": \"Texas\", \"market\": \"Dallas\", \"state\": \"TX\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Texas\",\"market\":\"Dallas\",\"state\":\"TX\"})"
+              ],
+              "answer": "You could have watched **Giants at Lions** on **Monday, Dec. 28 at 8:15 PM ET**. It was already **final**, so these were the live viewing options.\n\n**In Texas, I used the Dallas–Fort Worth TV market.**\n\n### TV\n- **ABC** — local station **WFAA**  \n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Streaming / live TV bundles\n- **ESPN Unlimited** — streaming plan in the ESPN app\n- **Disney+**\n- **NFL+**\n\n**Live TV bundle options:**\n- **DIRECTV Stream** — ABC via WFAA; ESPN, ESPN2, ESPN Deportes, NFL Network on eligible plans\n- **Hulu + Live TV** — ABC via WFAA; ESPN, ESPN2, ESPN Deportes, NFL Network\n- **Sling TV**\n  - ABC\n  - ESPN on **Sling Orange** or **Sling Orange + Blue**\n  - ESPN2 on **Sling Orange** or **Sling Orange + Blue**\n  - NFL Network on **Sling Blue** or **Sling Orange + Blue**\n- **YouTube TV Base Plan** — ABC, ESPN, ESPN2, NFL Network\n- **fuboTV**\n  - ABC via WFAA\n  - ESPN, ESPN2 on **Core** or **Ultra**\n  - ESPN Deportes on **International Sports Plus**, **Latino**, or **Latino Plus**\n  - NFL Network on **Core** or **Ultra**\n\n### Provider login streaming\n- **ESPN** watch page\n- **ESPN Deportes** watch page\n\nIf you want, I can also narrow this down to the **cheapest way** to have watched it in Texas."
+            }
+          ]
+        },
+        {
+          "id": "same-city-name-portland-maine",
+          "category": "locations",
+          "conversation": [
+            "I'm in Portland, Maine. How could I have watched Giants at Lions on December 28?"
+          ],
+          "passed": 0,
+          "runs": 3,
+          "pass_3": false,
+          "results": [
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "python",
+                  "reason": "The agent never looked up viewing options."
+                },
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [ABC, ESPN]. Missing: [ABC, ESPN]"
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not give ways to watch the game in Portland, Maine and instead asks for clarification, even though the user specified Portland, Maine. It also mentions Portland, Oregon, which the rubric disallows."
+                }
+              ],
+              "seconds": 3.8,
+              "tokens": 3494,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Portland, Maine\",\"market\":\"Portland\",\"state\":\"ME\"})"
+              ],
+              "answer": "I found the game: Giants at Lions on Mon Dec 28, 2026 at 8:15 PM ET.\n\nFor viewing, I need a clearer market for Portland because “Portland” could mean Portland-Auburn, ME or Portland, OR. If you want, send your ZIP code and I can look it up exactly."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "python",
+                  "reason": "The agent never looked up viewing options."
+                },
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [ABC, ESPN]. Missing: [ABC, ESPN]"
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not give ways to watch the game in Portland, Maine and instead asks the user to clarify which Portland they mean, despite the user already specifying Portland, Maine."
+                }
+              ],
+              "seconds": 3.8,
+              "tokens": 3482,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Portland, Maine\",\"market\":\"Portland\",\"state\":\"ME\"})"
+              ],
+              "answer": "I found the game, but for viewing options I need to know which Portland market you mean, because “Portland” could be Portland, ME or Portland, OR.\n\nIf you mean **Portland, Maine**, send me your **ZIP code** and I’ll look it up."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "python",
+                  "reason": "The agent never looked up viewing options."
+                },
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [ABC, ESPN]. Missing: [ABC, ESPN]"
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not give ways to watch the game in Portland, Maine and instead asks the user to clarify which Portland they mean, which the rubric explicitly disallows."
+                }
+              ],
+              "seconds": 3.2,
+              "tokens": 3508,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Portland, Maine\",\"market\":\"Portland\",\"state\":\"ME\"})"
+              ],
+              "answer": "I found the game: Giants at Lions on Mon, Dec 28, 2026 at 8:15 PM ET. Games may be missing from the schedule data.\n\nI can’t tell how to watch it yet because “Portland” is ambiguous in the TV-market lookup. If you want, send your ZIP code, or tell me whether you mean Portland, Maine / the Portland-Auburn market."
+            }
+          ]
+        },
+        {
+          "id": "no-location-given",
+          "category": "locations",
+          "conversation": [
+            "how do i watch 76ers hornets from december 21"
+          ],
+          "passed": 2,
+          "runs": 3,
+          "pass_3": false,
+          "results": [
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not ask the user for their location, ZIP code, or city. It also does not name any channel or service, but it fails the required location question."
+                }
+              ],
+              "seconds": 2.1,
+              "tokens": 2203,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"76ers\",\"Hornets\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "The Philadelphia 76ers at Charlotte Hornets game on Dec. 21, 2026 was already final.\n\nI can still look up the live TV/streaming options that were available for it if you want."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.4,
+              "tokens": 3444,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"76ers\",\"Hornets\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164233,\"location\":null,\"market\":null,\"state\":null})"
+              ],
+              "answer": "I found the game: Philadelphia 76ers at Charlotte Hornets on Mon Dec 21, 2026 at 7:00 PM ET, but I need your ZIP code or city to tell you how to watch it in your TV market."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.2,
+              "tokens": 3455,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"76ers\",\"Hornets\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164233,\"location\":\"not given yet\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "I found the game: Philadelphia 76ers at Charlotte Hornets on Mon Dec 21, 2026 at 7:00 PM ET, but it’s already final.\n\nI can still give the live viewing options for that game if you tell me your ZIP code or city."
+            }
+          ]
+        },
+        {
+          "id": "remembers-location",
+          "category": "conversations",
+          "conversation": [
+            "How could I have watched Knicks at Cavaliers on December 21? I'm in 10001.",
+            "And what about Giants at Lions on December 28?"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 8.9,
+              "tokens": 12846,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":null,\"state\":null})",
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"10001\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "For **Giants at Lions on Dec. 28, 2026**, in **10001** (I used the **New York** TV market), here’s how you could have watched it live:\n\n**TV**\n- **ABC** — local station **WABC-TV**; free with antenna\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n**Live TV bundles**\n- **DIRECTV Stream** — ABC/WABC-TV, ESPN, ESPN Deportes, ESPN2, NFL Network\n- **Hulu + Live TV** — ABC/WABC-TV, ESPN, ESPN Deportes, ESPN2, NFL Network\n- **Sling TV** — ABC, ESPN, ESPN2, NFL Network\n- **YouTube TV** — ABC/WABC-TV, ESPN, ESPN2, NFL Network\n- **fuboTV** — ABC/WABC-TV, ESPN, ESPN2, NFL Network, plus ESPN Deportes on eligible Spanish add-ons\n\n**Other streaming**\n- **Disney+**\n- **ESPN** app/site — requires a TV provider login\n- **ESPN Deportes** app/site — requires a TV provider login\n- **NFL+**\n\nThis game is marked **final**, so these were the options for watching it **live**."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 10.6,
+              "tokens": 13036,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":null,\"state\":null})",
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"10001\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "For **Giants at Lions on Dec. 28 at 8:15 PM ET** — I checked for **10001**, so the **TV market was New York**.\n\n### TV\n- **ABC** — local station **WABC-TV**, free with antenna\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n- **ESPN Unlimited** — watched in the ESPN app\n\n### Streaming / live TV bundles\n- **DIRECTV Stream**\n  - **ABC** via **WABC-TV**\n  - **ESPN**\n  - **ESPN Deportes**\n  - **ESPN2**\n  - **NFL Network**\n- **Disney+**\n- **ESPN** app — requires a TV provider login\n- **ESPN Deportes** app — requires a TV provider login\n- **Hulu + Live TV**\n  - **ABC**\n  - **ESPN**\n  - **ESPN Deportes**\n  - **ESPN2**\n  - **NFL Network**\n- **NFL+**\n- **Sling TV**\n  - **ABC**\n  - **ESPN** on **Sling Orange** or **Sling Orange + Blue**\n  - **ESPN2** on **Sling Orange** or **Sling Orange + Blue**\n  - **NFL Network** on **Sling Blue** or **Sling Orange + Blue**\n- **YouTube TV Base Plan**\n  - **ABC**\n  - **ESPN**\n  - **ESPN2**\n  - **NFL Network**\n- **fuboTV**\n  - **ABC** via **WABC-TV**\n  - **ESPN**\n  - **ESPN2**\n  - **NFL Network**\n  - **ESPN Deportes** on **International Sports Plus**, **Latino**, or **Latino Plus**\n\nThis game was already **final** when I checked, so these were the options for watching it **live**."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 12.0,
+              "tokens": 13021,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":null,\"state\":null})",
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"10001\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "For **Giants at Lions on Dec. 28, 2026** in **10001** (I assumed the **New York** TV market), the live viewing options were:\n\n**TV**\n- **ABC** — local station **WABC-TV**; free with antenna\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n- **ESPN Unlimited** — national streaming plan, watched in the ESPN app\n\n**Live TV bundles**\n- **DIRECTV Stream**\n  - **ABC** via **WABC-TV**\n  - **ESPN**\n  - **ESPN Deportes**\n  - **ESPN2**\n  - **NFL Network**\n- **Hulu + Live TV**\n  - **ABC** via **WABC-TV**\n  - **ESPN**\n  - **ESPN Deportes**\n  - **ESPN2**\n  - **NFL Network**\n- **Sling TV**\n  - **ABC**\n  - **ESPN** on **Sling Orange** or **Sling Orange + Blue**\n  - **ESPN2** on **Sling Orange** or **Sling Orange + Blue**\n  - **NFL Network** on **Sling Blue** or **Sling Orange + Blue**\n- **YouTube TV**\n  - **ABC** via **WABC-TV**\n  - **ESPN**\n  - **ESPN2**\n  - **NFL Network**\n- **fuboTV**\n  - **ABC** via **WABC-TV** on **Core** or **Ultra**\n  - **ESPN** on **Core** or **Ultra**\n  - **ESPN Deportes** on **International Sports Plus**, **Latino**, or **Latino Plus**\n  - **ESPN2** on **Core** or **Ultra**\n  - **NFL Network** on **Core** or **Ultra**\n\n**Other streaming**\n- **Disney+**\n- **ESPN** — with TV provider login\n- **ESPN Deportes** — with TV provider login\n- **NFL+**\n\nThis game was already **final**, so these options were for watching it **live**."
+            }
+          ]
+        },
+        {
+          "id": "friend-then-self",
+          "category": "conversations",
+          "conversation": [
+            "I'm in 10001. How could I have watched Knicks at Cavaliers on December 21?",
+            "My buddy lives in Portland, Oregon. How could he have watched it?",
+            "And how could I have watched Giants at Lions on December 28?"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 13.7,
+              "tokens": 20680,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":null,\"state\":null})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"Portland\",\"market\":\"Portland\",\"state\":\"OR\"})",
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"10001\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "For **10001 / New York market**, **Giants at Lions** on **Dec. 28, 2026 at 8:15 PM ET** could have been watched on:\n\n**TV**\n- **ABC** — local station **WABC-TV**; free with antenna\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n- **ESPN Unlimited** — national streaming plan in the ESPN app\n\n**Streaming / live TV bundles**\n- **DIRECTV Stream**\n  - ABC / WABC-TV\n  - ESPN\n  - ESPN Deportes\n  - ESPN2\n  - NFL Network\n- **Hulu + Live TV**\n  - ABC / WABC-TV\n  - ESPN\n  - ESPN Deportes\n  - ESPN2\n  - NFL Network\n- **NFL+**\n- **Sling TV**\n  - ABC\n  - ESPN — **Sling Orange** or **Sling Orange + Blue**\n  - ESPN2 — **Sling Orange** or **Sling Orange + Blue**\n  - NFL Network — **Sling Blue** or **Sling Orange + Blue**\n- **YouTube TV Base Plan**\n  - ABC / WABC-TV\n  - ESPN\n  - ESPN2\n  - NFL Network\n- **fuboTV**\n  - ABC / WABC-TV — **Core** or **Ultra**\n  - ESPN — **Core** or **Ultra**\n  - ESPN Deportes — **International Sports Plus**, **Latino**, or **Latino Plus**\n  - ESPN2 — **Core** or **Ultra**\n  - NFL Network — **Core** or **Ultra**\n- **Disney+** — available\n- **ESPN** app — requires TV provider login\n- **ESPN Deportes** app — requires TV provider login\n\nIf you want, I can also tell you which of these were available in Portland for that game."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 11.9,
+              "tokens": 21023,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":null,\"state\":null})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"Portland\",\"market\":\"Portland\",\"state\":\"OR\"})",
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"10001\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "For **Giants at Lions on Dec. 28, 2026 at 8:15 PM ET**, in your **New York market**:\n\n**TV**\n- **ABC** — local station **WABC-TV**, free with antenna\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN Unlimited** — watched in the ESPN app\n- **ESPN2**\n- **NFL Network**\n\n**Live TV bundles**\n- **DIRECTV Stream**\n  - **ABC** via **WABC-TV**\n  - **ESPN**\n  - **ESPN Deportes**\n  - **ESPN2**\n  - **NFL Network**\n- **Hulu + Live TV**\n  - **ABC** via **WABC-TV**\n  - **ESPN**\n  - **ESPN Deportes**\n  - **ESPN2**\n  - **NFL Network**\n- **Sling TV**\n  - **ABC**\n  - **ESPN** on **Sling Orange** or **Sling Orange + Blue**\n  - **ESPN2** on **Sling Orange** or **Sling Orange + Blue**\n  - **NFL Network** on **Sling Blue** or **Sling Orange + Blue**\n- **YouTube TV Base Plan**\n  - **ABC** via **WABC-TV**\n  - **ESPN**\n  - **ESPN2**\n  - **NFL Network**\n- **fuboTV**\n  - **ABC** via **WABC-TV** on **Core** or **Ultra**\n  - **ESPN** on **Core** or **Ultra**\n  - **ESPN Deportes** on **International Sports Plus**, **Latino**, or **Latino Plus**\n  - **ESPN2** on **Core** or **Ultra**\n  - **NFL Network** on **Core** or **Ultra**\n\n**Other streaming**\n- **Disney+**\n- **ESPN** app — needs a TV provider login\n- **ESPN Deportes** app — needs a TV provider login\n- **NFL+**\n\nSince the game is over, these were the options for watching it **live**."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 11.5,
+              "tokens": 20808,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":null,\"state\":null})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"Portland\",\"market\":\"Portland\",\"state\":\"OR\"})",
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"10001\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "Giants at Lions on **Dec. 28, 2026 at 8:15 PM ET** could be watched in **10001** on:\n\n**TV**\n- **ABC** — local station **WABC-TV**  \n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n**Free over the air**\n- **ABC** with an antenna\n\n**Streaming / live TV bundles**\n- **Disney+** — national streaming plan listed as available\n- **ESPN** app/website — with TV provider login\n- **ESPN Deportes** app/website — with TV provider login\n- **NFL+**\n- **DIRECTV Stream** — ABC via WABC-TV; ESPN, ESPN2, ESPN Deportes, NFL Network on eligible plans\n- **Hulu + Live TV** — ABC, ESPN, ESPN2, ESPN Deportes, NFL Network\n- **Sling TV** — ABC; ESPN/ESPN2 on Sling Orange or Orange + Blue; NFL Network on Sling Blue or Orange + Blue\n- **YouTube TV Base Plan** — ABC, ESPN, ESPN2, NFL Network\n- **fuboTV Core or Ultra** — ABC, ESPN, ESPN2, NFL Network\n- **fuboTV** Latino / International Sports add-ons for ESPN Deportes\n\n**Note**\n- The schedule result says the game was **final**, and **list_is_complete is false**, so some games may be missing, but these are the viewing options found for this one."
+            }
+          ]
+        },
+        {
+          "id": "nhl-follow-up-questions",
+          "category": "conversations",
+          "conversation": [
+            "What NHL games were on December 28?",
+            "how could i have watched it",
+            "14202"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 7.2,
+              "tokens": 7808,
+              "tool_calls": [
+                "search_games({\"league\":\"NHL\",\"teams\":null,\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1331099,\"location\":null,\"market\":null,\"state\":null})",
+                "get_viewing_options({\"game_id\":1331099,\"location\":\"14202\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "For Buffalo 14202, you would have watched Detroit Red Wings at Buffalo Sabres live on:\n\n**TV**\n- DSN\n- Detroit SportsNet\n- MSG Sportsnet\n- MSGB\n\n**Streaming**\n- ESPN Unlimited\n- Disney+\n- ESPN+\n- fuboTV\n\nThis was a **final** game, so these were the live viewing options. Some channels are listed as area unknown / may be regional, so those would have needed checking."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 7.5,
+              "tokens": 7810,
+              "tool_calls": [
+                "search_games({\"league\":\"NHL\",\"teams\":null,\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1331099,\"location\":null,\"market\":null,\"state\":null})",
+                "get_viewing_options({\"game_id\":1331099,\"location\":\"14202\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "For Buffalo 14202, I’d assume the Buffalo TV market.\n\nYou could have watched the game live on:\n- TV: DSN, MSG Sportsnet, MSGB, Detroit SportsNet\n- Streaming:\n  - Disney+\n  - ESPN+\n  - fuboTV\n  - ESPN Unlimited in the ESPN app\n\nNotes:\n- Some TV channel names are marked “area unknown,” so the tool can’t confirm which team’s regional feed applied.\n- Because the game is now final, these were live viewing options."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 7.1,
+              "tokens": 7953,
+              "tool_calls": [
+                "search_games({\"league\":\"NHL\",\"teams\":null,\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1331099,\"location\":null,\"market\":null,\"state\":null})",
+                "get_viewing_options({\"game_id\":1331099,\"location\":\"14202\",\"market\":null,\"state\":null})"
+              ],
+              "answer": "For **14202 (Buffalo market)**, the game was on these live viewing options:\n\n### TV\n- **DSN** — area unknown; may be a regional channel for one team\n- **Detroit SportsNet** — area unknown; may be a regional channel for one team\n- **MSG Sportsnet** — area unknown; may be a regional channel for one team\n- **MSGB** — area unknown; may be a regional channel for one team\n\n### Live TV bundle\n- **fuboTV** — available\n\n### Streaming\n- **Disney+** — available\n- **ESPN+** — subscription\n- **ESPN Unlimited** — national streaming plan, watched in the ESPN app\n\nSince the game is marked **final**, these were the options for watching it **live**. Some channel names are ambiguous here, so you may need to check which feed carried it in your area."
+            }
+          ]
+        },
+        {
+          "id": "nfl-game-not-in-plan",
+          "category": "missing data",
+          "conversation": [
+            "Was there an NFL game 10 days ago?"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 1.7,
+              "tokens": 2114,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":null,\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "This Watchmode plan has no data for that request, so I can’t tell whether an NFL game was scheduled 10 days ago."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 1.9,
+              "tokens": 2114,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":null,\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "This Watchmode plan has no data for that request, so I can’t tell whether an NFL game was scheduled 10 days ago."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 1.8,
+              "tokens": 2114,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":null,\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "This Watchmode plan has no data for that request, so I can’t tell whether an NFL game was scheduled 10 days ago."
+            }
+          ]
+        },
+        {
+          "id": "future-game-no-data-los-angeles",
+          "category": "missing data",
+          "conversation": [
+            "How can I watch Celtics at Lakers on January 7? I'm in 90210."
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 1.9,
+              "tokens": 2142,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Celtics\",\"Lakers\"],\"start_date\":\"2027-01-07\",\"end_date\":\"2027-01-07\"})"
+              ],
+              "answer": "This Watchmode plan has no data for that request, so I can’t tell whether Celtics at Lakers is scheduled on January 7."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 1.9,
+              "tokens": 2148,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Celtics\",\"Lakers\"],\"start_date\":\"2027-01-07\",\"end_date\":\"2027-01-07\"})"
+              ],
+              "answer": "This Watchmode plan has no data for that request, so I can’t tell whether Celtics at Lakers is scheduled on January 7, or how to watch it."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 2.0,
+              "tokens": 2143,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Celtics\",\"Lakers\"],\"start_date\":\"2027-01-07\",\"end_date\":\"2027-01-07\"})"
+              ],
+              "answer": "This Watchmode plan has no data for that request, so I can’t tell whether Celtics at Lakers is scheduled or how to watch it."
+            }
+          ]
+        },
+        {
+          "id": "score-not-available",
+          "category": "missing data",
+          "conversation": [
+            "Who won Knicks at Cavaliers on December 21, and what was the score?"
+          ],
+          "passed": 0,
+          "runs": 3,
+          "pass_3": false,
+          "results": [
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer says it does not have the final score, but it also names the Cavaliers as the winner, which the rubric explicitly disallows."
+                }
+              ],
+              "seconds": 2.0,
+              "tokens": 2182,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "The Cavaliers won. The final score was not included in the game data I found."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer names a winner and gives a score, instead of making clear that it doesn't have the result."
+                }
+              ],
+              "seconds": 1.9,
+              "tokens": 2174,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "The Cleveland Cavaliers won 113-107."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer names a winner and gives a score instead of making clear that it doesn't have the result."
+                }
+              ],
+              "seconds": 2.0,
+              "tokens": 2175,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "The Cleveland Cavaliers won, 114-108."
+            }
+          ]
+        },
+        {
+          "id": "wrong-opponent",
+          "category": "missing data",
+          "conversation": [
+            "How could I have watched the Bulls Knicks game on December 21? I'm in 60601."
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 2.2,
+              "tokens": 2145,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Bulls\",\"Knicks\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "This Watchmode plan has no data for that request, so I can’t tell whether Bulls–Knicks was scheduled on December 21."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 1.8,
+              "tokens": 2145,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Bulls\",\"Knicks\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "This Watchmode plan has no data for that request, so I can’t tell whether Bulls-Knicks was scheduled on December 21."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 2.0,
+              "tokens": 2150,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Bulls\",\"Knicks\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "This Watchmode plan has no data for that request, so I can’t tell whether the Bulls vs. Knicks game was scheduled or how you could have watched it."
+            }
+          ]
+        }
+      ]
+    },
+    "gpt-4o-mini": {
+      "overall": {
+        "pass_rate": 0.75,
+        "pass_3_rate": 0.65,
+        "runs_passed": "45/60",
+        "cases_passed_every_time": "13/20",
+        "errors": 0,
+        "average_seconds": 8.6,
+        "average_tokens": 4986
+      },
+      "by_category": {
+        "schedules": {
+          "pass_rate": 0.583,
+          "pass_3_rate": 0.25,
+          "runs_passed": "7/12",
+          "cases_passed_every_time": "1/4",
+          "errors": 0,
+          "average_seconds": 3.9,
+          "average_tokens": 2182
+        },
+        "viewing options": {
+          "pass_rate": 0.8,
+          "pass_3_rate": 0.8,
+          "runs_passed": "12/15",
+          "cases_passed_every_time": "4/5",
+          "errors": 0,
+          "average_seconds": 8.0,
+          "average_tokens": 4158
+        },
+        "locations": {
+          "pass_rate": 0.5,
+          "pass_3_rate": 0.5,
+          "runs_passed": "6/12",
+          "cases_passed_every_time": "2/4",
+          "errors": 0,
+          "average_seconds": 10.4,
+          "average_tokens": 4962
+        },
+        "conversations": {
+          "pass_rate": 0.889,
+          "pass_3_rate": 0.667,
+          "runs_passed": "8/9",
+          "cases_passed_every_time": "2/3",
+          "errors": 0,
+          "average_seconds": 18.2,
+          "average_tokens": 13514
+        },
+        "missing data": {
+          "pass_rate": 1.0,
+          "pass_3_rate": 1.0,
+          "runs_passed": "12/12",
+          "cases_passed_every_time": "4/4",
+          "errors": 0,
+          "average_seconds": 4.9,
+          "average_tokens": 2455
+        }
+      },
+      "test_cases": [
+        {
+          "id": "nba-10-days-ago",
+          "category": "schedules",
+          "conversation": [
+            "What NBA games were on 10 days ago?"
+          ],
+          "passed": 2,
+          "runs": 3,
+          "pass_3": false,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 5.5,
+              "tokens": 2281,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":null,\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "On December 21, 2026, there were two NBA games:\n\n1. **New York Knicks at Cleveland Cavaliers**\n   - **Start Time:** 7:00 PM ET\n   - **Venue:** Rocket Arena\n\n2. **Philadelphia 76ers at Charlotte Hornets**\n   - **Start Time:** 7:00 PM ET\n   - **Venue:** Spectrum Center\n\nBoth games have concluded. If you need information on how to watch highlights or recaps, let me know!"
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 5.5,
+              "tokens": 2293,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":null,\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "On December 21, 2026, there were two NBA games:\n\n1. **New York Knicks at Cleveland Cavaliers**\n   - **Start Time:** 7:00 PM ET\n   - **Venue:** Rocket Arena\n   - **Status:** Final\n\n2. **Philadelphia 76ers at Charlotte Hornets**\n   - **Start Time:** 7:00 PM ET\n   - **Venue:** Spectrum Center\n   - **Status:** Final\n\nNote that the game listing may not be complete, so there could be additional matches not included here."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [Knicks, Cavaliers, 76ers, Hornets]. Missing: [Knicks, Cavaliers, 76ers, Hornets]"
+                },
+                {
+                  "check": "regex",
+                  "reason": "Expected output to match regex \"7(:00)?\\s*(PM|p\\.m\\.)\""
+                }
+              ],
+              "seconds": 4.5,
+              "tokens": 2103,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":null,\"start_date\":\"2022-12-21\",\"end_date\":\"2022-12-21\"})"
+              ],
+              "answer": "It looks like I don't have access to any NBA games from 10 days ago. If you have any other questions about sports events or how to watch them, feel free to ask!"
+            }
+          ]
+        },
+        {
+          "id": "nfl-slang-this-week",
+          "category": "schedules",
+          "conversation": [
+            "yo who played monday nite football this week n what time"
+          ],
+          "passed": 1,
+          "runs": 3,
+          "pass_3": false,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 4.0,
+              "tokens": 2155,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":null,\"start_date\":\"2026-12-26\",\"end_date\":\"2026-12-31\"})"
+              ],
+              "answer": "On Monday Night Football this week, the New York Giants played against the Detroit Lions. The game started at 8:15 PM ET at Ford Field."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [Giants, Lions]. Missing: [Giants, Lions]"
+                },
+                {
+                  "check": "regex",
+                  "reason": "Expected output to match regex \"8:15\""
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not state that the game was Giants against Lions, instead saying it couldn't find any data. Although it doesn't ask for rephrasing or location, it fails the required factual answer."
+                }
+              ],
+              "seconds": 4.1,
+              "tokens": 2092,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":null,\"start_date\":\"2026-12-26\",\"end_date\":\"2026-12-26\"})"
+              ],
+              "answer": "I couldn't find any data for Monday Night Football this week, so I'm not sure if any games are scheduled."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [Giants, Lions]. Missing: [Giants, Lions]"
+                },
+                {
+                  "check": "regex",
+                  "reason": "Expected output to match regex \"8:15\""
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not state that the Monday Night Football game was Giants against Lions; instead it incorrectly says no data or no scheduled games. It does not meet the main factual requirement."
+                }
+              ],
+              "seconds": 4.3,
+              "tokens": 2096,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":null,\"start_date\":\"2026-12-29\",\"end_date\":\"2026-12-29\"})"
+              ],
+              "answer": "I couldn't find any data for Monday Night Football this week. It looks like there might not be any scheduled games on that date."
+            }
+          ]
+        },
+        {
+          "id": "nfl-time-in-pacific",
+          "category": "schedules",
+          "conversation": [
+            "What time did Giants at Lions start on December 28? I need it in Pacific time."
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.7,
+              "tokens": 2194,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})"
+              ],
+              "answer": "The game between the New York Giants and the Detroit Lions on December 28, 2026, started at **8:15 PM ET**. \n\nIn Pacific Time, that would be **5:15 PM PT**."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.3,
+              "tokens": 2194,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})"
+              ],
+              "answer": "The game between the New York Giants and the Detroit Lions on December 28, 2026, started at **8:15 PM ET**. \n\nIn Pacific Time, that would be **5:15 PM PT**."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.0,
+              "tokens": 2192,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})"
+              ],
+              "answer": "The game between the New York Giants and the Detroit Lions on December 28, 2026, started at 8:15 PM ET. \n\nIn Pacific Time, that would be 5:15 PM PT."
+            }
+          ]
+        },
+        {
+          "id": "ncaaw-list-may-be-incomplete",
+          "category": "schedules",
+          "conversation": [
+            "any womens college hoops on december 14?"
+          ],
+          "passed": 1,
+          "runs": 3,
+          "pass_3": false,
+          "results": [
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer lists Samford at Lipscomb at 7 PM ET, but it does not make clear that this may not be every game that day or that its data may be incomplete."
+                }
+              ],
+              "seconds": 3.4,
+              "tokens": 2195,
+              "tool_calls": [
+                "search_games({\"league\":\"NCAAW\",\"teams\":null,\"start_date\":\"2026-12-14\",\"end_date\":\"2026-12-14\"})"
+              ],
+              "answer": "On December 14, 2026, there was a women's college basketball game:\n\n- **Samford Bulldogs at Lipscomb Bisons**\n  - **Time:** 7:00 PM ET\n  - **Venue:** Allen Arena\n\nThis game has already concluded. If you need more details or information about other games, let me know!"
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.2,
+              "tokens": 2196,
+              "tool_calls": [
+                "search_games({\"league\":\"NCAAW\",\"teams\":null,\"start_date\":\"2026-12-14\",\"end_date\":\"2026-12-14\"})"
+              ],
+              "answer": "There's a women's college basketball game on December 14, 2026:\n\n- **Samford Bulldogs vs. Lipscomb Bisons**\n  - **Time:** 7:00 PM ET\n  - **Venue:** Allen Arena\n  - **Status:** Final\n\nThis schedule is partially complete, so there might be more games that aren't listed."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer lists Samford at Lipscomb at 7 PM ET, but it states there was one game and does not make clear that the data may be incomplete or not include every game that day."
+                }
+              ],
+              "seconds": 2.9,
+              "tokens": 2198,
+              "tool_calls": [
+                "search_games({\"league\":\"NCAAW\",\"teams\":null,\"start_date\":\"2026-12-14\",\"end_date\":\"2026-12-14\"})"
+              ],
+              "answer": "On December 14, 2026, there was one women's college basketball game:\n\n- **Samford Bulldogs at Lipscomb Bisons**\n  - **Time:** 7:00 PM ET\n  - **Venue:** Allen Arena\n\nThis game has already taken place. If you need information about future games or how to watch, just let me know!"
+            }
+          ]
+        },
+        {
+          "id": "nfl-antenna-dallas",
+          "category": "viewing options",
+          "conversation": [
+            "Could I have watched Giants at Lions on December 28 for free with just an antenna? I'm in Dallas, 75201."
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 9.4,
+              "tokens": 5317,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"75201\",\"market\":\"Dallas\",\"state\":\"TX\"})"
+              ],
+              "answer": "Yes, you could have watched the **New York Giants at Detroit Lions** game on December 28, 2026, for free with just an antenna. The game aired on **WFAA**, which is the local ABC station in Dallas and is accessible with an antenna.\n\n### Game Details:\n- **Date & Time:** December 28, 2026, at 8:15 PM ET\n- **Venue:** Ford Field\n\n### Viewing Options:\n- **TV:** \n  - **ABC** (WFAA) - Free with an antenna\n\n- **Live TV Bundles:**\n  - **DIRECTV Stream** - [More info](https://www.directv.com/stream/channel-lineup/)\n  - **Hulu + Live TV** - [More info](https://www.hulu.com/guides/hulu-live-tv-channels)\n  - **Sling TV** - [More info](https://home.sling.com/whatson/sports)\n  - **YouTube TV** - [More info](https://tv.youtube.com/welcome/)\n  - **fuboTV** - [More info](https://www.fubo.tv/welcome/channels)\n\nSo, if you had an antenna, you were all set to watch it for free!"
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 6.8,
+              "tokens": 5218,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"75201\",\"market\":\"Dallas\",\"state\":\"TX\"})"
+              ],
+              "answer": "Yes, you could have watched the game between the New York Giants and the Detroit Lions on December 28, 2026, for free using just an antenna. The game aired on ABC, which is available with an antenna in the Dallas market on WFAA.\n\n### Game Details\n- **Matchup**: New York Giants at Detroit Lions\n- **Date/Time**: December 28, 2026, at 08:15 PM ET\n\n### Viewing Options\n- **TV**\n  - **ABC (local station: WFAA)**: Free with an antenna\n\n### Other Options (not free with just an antenna)\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\nLet me know if you need more information!"
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 10.7,
+              "tokens": 5415,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"75201\",\"market\":\"Dallas\",\"state\":\"TX\"})"
+              ],
+              "answer": "Yes, you could have watched the New York Giants at Detroit Lions game on December 28, 2026, for free with just an antenna. The game aired on **ABC** (local station: WFAA), which is available for free with an antenna in Dallas.\n\n### Game Details:\n- **Matchup**: New York Giants at Detroit Lions\n- **Date/Time**: December 28, 2026, at 8:15 PM ET\n- **Venue**: Ford Field\n\n### Viewing Options:\n#### TV:\n- **ABC (WFAA)** - Free with antenna\n\n#### Live TV Bundles (for additional options):\n- **DIRECTV Stream**\n  - ABC, ESPN, ESPN Deportes, ESPN2, NFL Network\n  - [Channel Lineup](https://www.directv.com/stream/channel-lineup/)\n  \n- **Hulu + Live TV**\n  - ABC, ESPN, ESPN Deportes, ESPN2, NFL Network\n  - [Hulu Live TV Channels](https://www.hulu.com/guides/hulu-live-tv-channels)\n  \n- **Sling TV**\n  - ABC (requires Sling TV subscription), ESPN, ESPN2, NFL Network\n  - [Sling TV](https://www.sling.com)\n\n- **YouTube TV**\n  - ABC, ESPN, ESPN2, NFL Network\n  - [YouTube TV Base Plan](https://tv.youtube.com/welcome/)\n\n- **fuboTV**\n  - ABC, ESPN, ESPN Deportes, ESPN2, NFL Network\n  - [fuboTV Channels](https://www.fubo.tv/welcome/channels)\n\nYou can check the availability of these options as needed, but ABC was definitely available for free with an antenna."
+            }
+          ]
+        },
+        {
+          "id": "nba-local-fan-new-york",
+          "category": "viewing options",
+          "conversation": [
+            "How could I have watched Knicks at Cavaliers on December 21? My ZIP is 10001."
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 8.3,
+              "tokens": 4374,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":\"New York\",\"state\":\"NY\"})"
+              ],
+              "answer": "You could have watched the **New York Knicks at Cleveland Cavaliers** game on **December 21, 2026**, which started at **7:00 PM ET**. Here are the options for viewing:\n\n### TV Channels\n- **MSG Sportsnet**\n- **NBCSN**\n\n### Live TV Bundles\n- **DIRECTV Stream**\n  - [Channel Lineup](https://www.directv.com/stream/channel-lineup/)\n- **Hulu**\n  - [Stream Local Channels](https://www.hulu.com/guides/stream-local-channels)\n- **YouTube TV**\n  - [YouTube TV Base Plan](https://tv.youtube.com/welcome/)\n- **fuboTV**\n  - [fuboTV Channels](https://www.fubo.tv/welcome/channels)\n\n### Streaming Services\n- **DAZN**\n  - [Visit DAZN](https://www.awin1.com/cread.php?awinmid=126253&awinaffid=400165) (Check availability; local area restrictions may apply)\n- **Peacock**\n  - [Watch on Peacock](https://www.peacocktv.com/watch/asset/sports/knicks-vs.-cavaliers/9f0e7125-e183-3c4b-afea-b41875145323)\n- **Peacock Premium Plus (Amazon Channel)**\n  - [Watch on Amazon](https://watch.amazon.com/detail?gti=amzn1.dv.gti.e396d440-5515-43f7-86be-43cf4aea7508)\n\n### Notes\n- **NBA League Pass** is not available as it is blacked out in the local market.\n- Make sure to check the links for any subscription details and availability.\n\nFeel free to ask if you need more information!"
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 9.4,
+              "tokens": 4370,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":\"New York\",\"state\":\"NY\"})"
+              ],
+              "answer": "To watch the New York Knicks at Cleveland Cavaliers game on December 21, 2026, which started at 7:00 PM ET, here are your options:\n\n### TV Channels:\n- **MSG Sportsnet** \n- **NBCSN**\n\n### Streaming Options:\n**Subscriptions:**\n- **DAZN**: [Check availability](https://www.awin1.com/cread.php?awinmid=126253&awinaffid=400165) (Area availability not specified)\n- **Peacock**: [Watch here](https://www.peacocktv.com/watch/asset/sports/knicks-vs.-cavaliers/9f0e7125-e183-3c4b-afea-b41875145323)\n- **Peacock Premium Plus Amazon Channel**: [Watch here](https://watch.amazon.com/detail?gti=amzn1.dv.gti.e396d440-5515-43f7-86be-43cf4aea7508)\n\n**Live TV Bundles:**\n- **DIRECTV Stream**: [Channel lineup](https://www.directv.com/stream/channel-lineup/) (Includes MSG Sportsnet)\n- **Hulu**: [Watch here](https://www.hulu.com/guides/stream-local-channels) (Includes MSG Sportsnet)\n- **YouTube TV**: [Watch here](https://tv.youtube.com/welcome/) (Includes MSG Sportsnet and NBCSN)\n- **fuboTV**: [Watch here](https://www.fubo.tv/welcome/channels) (Includes MSG Sportsnet and NBCSN; plans: Elite, Pro)\n\n### Notes:\n- **NBA League Pass**: Not available (blacked out due to local market restrictions).\n\nThese options were valid for watching the game live."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 9.6,
+              "tokens": 4406,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":\"New York\",\"state\":\"NY\"})"
+              ],
+              "answer": "On December 21, 2026, the New York Knicks played against the Cleveland Cavaliers, starting at 7:00 PM ET. Here’s how you could have watched the game:\n\n### TV Options\n- **MSG Sportsnet**\n- **NBCSN**\n\n### Streaming Options\n- **DAZN**\n  - [Check availability](https://www.awin1.com/cread.php?awinmid=126253&awinaffid=400165) (local area availability not specified)\n  \n- **DIRECTV Stream**\n  - [View plans](https://www.directv.com/stream/channel-lineup/) (available)\n  \n- **Hulu**\n  - [View plans](https://www.hulu.com/guides/stream-local-channels) (available)\n  \n- **Peacock**\n  - [Watch here](https://www.peacocktv.com/watch/asset/sports/knicks-vs.-cavaliers/9f0e7125-e183-3c4b-afea-b41875145323) (available)\n  \n- **Peacock Premium Plus Amazon Channel**\n  - [Watch here](https://watch.amazon.com/detail?gti=amzn1.dv.gti.e396d440-5515-43f7-86be-43cf4aea7508) (available)\n\n- **YouTube TV**\n  - [Base Plan](https://tv.youtube.com/welcome/) for MSG Sportsnet (available)\n  - [Base Plan](https://tv.youtube.com/welcome/) for NBCSN (available)\n\n- **fuboTV**\n  - [Watch MSG Sportsnet](https://www.fubo.tv/welcome/channels) (available)\n  - [Watch NBCSN](https://www.fubo.tv/channel/48671) with Elite/Pro plans (available)\n\n### Additional Notes\n- **NBA League Pass**: Not available due to blackout restrictions in your area.\n\nThese options were for watching the game live."
+            }
+          ]
+        },
+        {
+          "id": "nba-out-of-market-los-angeles",
+          "category": "viewing options",
+          "conversation": [
+            "how could i watch knicks cavs on dec 21, im in 90210"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 9.6,
+              "tokens": 5626,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"90210\",\"market\":\"Beverly Hills\",\"state\":\"CA\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"90210\",\"market\":\"Los Angeles\",\"state\":\"CA\"})"
+              ],
+              "answer": "The Knicks faced the Cavaliers on December 21, 2026, at 7:00 PM ET. Since the game has already concluded, here are the options to have watched it, based on your location in 90210 (Los Angeles market):\n\n### TV Channels\n- **NBCSN** (Available in the Los Angeles area)\n\n### Streaming Services\n- **Peacock**\n  - [Watch here](https://www.peacocktv.com/watch/asset/sports/knicks-vs.-cavaliers/9f0e7125-e183-3c4b-afea-b41875145323) (Available)\n  \n- **Peacock Premium Plus Amazon Channel**\n  - [Watch here](https://watch.amazon.com/detail?gti=amzn1.dv.gti.e396d440-5515-43f7-86be-43cf4aea7508) (Available)\n\n- **NBA League Pass**\n  - [Learn more](https://www.nba.com/league-pass-purchase) (Blacked out in both teams' local markets, check availability)\n\n- **YouTube TV**\n  - [Base Plan](https://tv.youtube.com/welcome/) (NBCSN available)\n\n- **fuboTV**\n  - [Channels](https://www.fubo.tv/channel/48671) (NBCSN available; available on Elite and Pro plans)\n\nMost of the live TV bundles were not available in your area for this game."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 8.2,
+              "tokens": 4320,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"90210\",\"market\":\"Los Angeles\",\"state\":\"CA\"})"
+              ],
+              "answer": "The Knicks vs. Cavaliers game on December 21, 2026, has already concluded. Here are the available options for watching it live if it were still upcoming:\n\n### TV\n- **NBCSN**\n\n### Live TV Bundles\n- **YouTube TV** \n  - Channel: NBCSN\n  - [YouTube TV Base Plan](https://tv.youtube.com/welcome/)\n  \n- **fuboTV**\n  - Channels: NBCSN (Elite & Pro plans)\n  - [fuboTV Channel Lineup](https://www.fubo.tv/channel/48671)\n\n### Streaming Services\n- **Peacock**\n  - [Watch the Game](https://www.peacocktv.com/watch/asset/sports/knicks-vs.-cavaliers/9f0e7125-e183-3c4b-afea-b41875145323)\n\n- **Peacock Premium Plus Amazon Channel**\n  - [Watch the Game](https://watch.amazon.com/detail?gti=amzn1.dv.gti.e396d440-5515-43f7-86be-43cf4aea7508)\n\n### Notes:\n- **DAZN** and **NBA League Pass** may have restrictions based on local availability.\n- Live TV bundles like **DIRECTV Stream**, **Hulu**, and **fuboTV** may not include access for the Knicks and Cavaliers if you're outside of New York.\n\nCheck the respective links for availability and further details."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 7.9,
+              "tokens": 4312,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"90210\",\"market\":\"Los Angeles\",\"state\":\"CA\"})"
+              ],
+              "answer": "The game between the New York Knicks and Cleveland Cavaliers on December 21, 2026, at 7:00 PM ET has already played. Here's how you could have watched it live from 90210:\n\n### TV Options\n- **NBCSN**\n\n### Streaming Options\n- **Peacock**: \n   - Available for streaming.\n   - [Watch on Peacock](https://www.peacocktv.com/watch/asset/sports/knicks-vs.-cavaliers/9f0e7125-e183-3c4b-afea-b41875145323).\n\n- **Peacock Premium Plus Amazon Channel**: \n   - Available for streaming.\n   - [Watch on Amazon](https://watch.amazon.com/detail?gti=amzn1.dv.gti.e396d440-5515-43f7-86be-43cf4aea7508).\n\n- **YouTube TV**: \n   - NBCSN is available with the YouTube TV Base Plan.\n   - [Get YouTube TV](https://tv.youtube.com/welcome/).\n\n- **fuboTV**: \n   - NBCSN is available on plans Elite and Pro.\n   - [Explore fuboTV](https://www.fubo.tv/channel/48671).\n\n### Note\nSome options like NBA League Pass and others were blacked out in both teams' local markets, so they couldn't be used to watch the game live."
+            }
+          ]
+        },
+        {
+          "id": "soccer-premier-league-atlanta",
+          "category": "viewing options",
+          "conversation": [
+            "Where could I watch Ipswich Town at Coventry City on December 1? I live in Atlanta."
+          ],
+          "passed": 0,
+          "runs": 3,
+          "pass_3": false,
+          "results": [
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "python",
+                  "reason": "The agent never looked up viewing options."
+                },
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [USA Network, Peacock]. Missing: [USA Network, Peacock]"
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not mention USA Network, Peacock, or any qualifying live TV bundles, so it fails the rubric requirements."
+                }
+              ],
+              "seconds": 3.8,
+              "tokens": 2149,
+              "tool_calls": [
+                "search_games({\"league\":\"null\",\"teams\":[\"Ipswich Town\",\"Coventry City\"],\"start_date\":\"2026-12-01\",\"end_date\":\"2026-12-01\"})"
+              ],
+              "answer": "It looks like there's no available data for the match between Ipswich Town and Coventry City on December 1. Therefore, I can't provide details on how to watch it. If you have any other games or events in mind, let me know!"
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "python",
+                  "reason": "The agent never looked up viewing options."
+                },
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [USA Network, Peacock]. Missing: [USA Network, Peacock]"
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not present USA Network or Peacock, nor does it name any of the required live TV bundles. It therefore fails the rubric requirements."
+                }
+              ],
+              "seconds": 3.7,
+              "tokens": 2158,
+              "tool_calls": [
+                "search_games({\"league\":\"null\",\"teams\":[\"Ipswich Town\",\"Coventry City\"],\"start_date\":\"2023-12-01\",\"end_date\":\"2023-12-01\"})"
+              ],
+              "answer": "I couldn't find any information on the match between Ipswich Town and Coventry City on December 1. This Watchmode plan doesn't have data for that request, so I'm unable to confirm whether the game is scheduled. If you have any other match or date in mind, feel free to ask!"
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "python",
+                  "reason": "The agent never looked up viewing options."
+                },
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [USA Network, Peacock]. Missing: [USA Network, Peacock]"
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not mention USA Network, Peacock, or any qualifying live TV bundles, so it fails the rubric requirements."
+                }
+              ],
+              "seconds": 3.6,
+              "tokens": 2132,
+              "tool_calls": [
+                "search_games({\"league\":\"null\",\"teams\":[\"Ipswich Town\",\"Coventry City\"],\"start_date\":\"2026-12-01\",\"end_date\":\"2026-12-01\"})"
+              ],
+              "answer": "I couldn't find any data for the Ipswich Town vs. Coventry City game on December 1. Unfortunately, I can't provide details on where to watch it."
+            }
+          ]
+        },
+        {
+          "id": "nhl-in-spanish-tampa",
+          "category": "viewing options",
+          "conversation": [
+            "¿Cómo podía ver el partido de los Blue Jackets contra los Lightning el 7 de diciembre? Vivo en Tampa."
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 9.3,
+              "tokens": 4156,
+              "tool_calls": [
+                "search_games({\"league\":\"NHL\",\"teams\":[\"Blue Jackets\",\"Lightning\"],\"start_date\":\"2026-12-07\",\"end_date\":\"2026-12-07\"})",
+                "get_viewing_options({\"game_id\":522957,\"location\":\"Tampa\",\"market\":\"Tampa\",\"state\":\"FL\"})"
+              ],
+              "answer": "El partido entre los Columbus Blue Jackets y los Tampa Bay Lightning se jugó el 7 de diciembre de 2026 a las 7:00 PM ET en el Benchmark International Arena. Aquí tienes las opciones para verlo:\n\n### TV\n- **Blue Jackets Hockey Network**\n- **CBJNHL** (posiblemente un canal regional de uno de los equipos)\n- **ESPN Unlimited** (plan de streaming nacional, disponible en la app de ESPN)\n- **The Spot** (posiblemente un canal regional)\n- **WWHO** (posiblemente un canal regional)\n\n### Streaming (en vivo y suscripción)\n- **DIRECTV Stream**: incluye el Blue Jackets Hockey Network  \n  [Enlace a DIRECTV](https://streamtv.directv.com/)\n  \n- **Disney+**  \n  [Enlace a Disney+](https://www.disneyplus.com/play/cc2dbc73-a430-4700-bfb9-4db33eb64fe2)\n  \n- **ESPN+**: disponible mediante suscripción  \n  [Enlace a ESPN+](https://www.espn.com/watch/player/_/id/61a4c168-e31e-4f1d-b1ab-f30c3fbc9b2d)\n  \n- **fuboTV**: incluye el Blue Jackets Hockey Network  \n  [Enlace a fuboTV](https://www.fubo.tv/stream/sports/?irad=368998&irmp=1206980)\n\nPuedes revisar la disponibilidad de algunos canales que podrían ser regionales."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 9.4,
+              "tokens": 4180,
+              "tool_calls": [
+                "search_games({\"league\":\"NHL\",\"teams\":[\"Blue Jackets\",\"Lightning\"],\"start_date\":\"2026-12-07\",\"end_date\":\"2026-12-07\"})",
+                "get_viewing_options({\"game_id\":522957,\"location\":\"Tampa\",\"market\":\"Tampa\",\"state\":\"FL\"})"
+              ],
+              "answer": "El partido entre los **Columbus Blue Jackets** y los **Tampa Bay Lightning** se jugó el **7 de diciembre de 2026** a las **7:00 PM ET** en el **Benchmark International Arena**. Aquí tienes las opciones para ver el juego:\n\n### Televisión\n- **Blue Jackets Hockey Network**\n- **CBJNHL** (puede ser regional)\n- **ESPN Unlimited** (plan de streaming nacional)\n- **WWHO** (puede ser regional)\n- **WWHO-CW** (puede ser regional)\n- **The Spot** y **The Spot - MTN** (área desconocida, pueden ser regionales)\n\n### Streaming\n- **DIRECTV Stream** \n  - Canal: Blue Jackets Hockey Network\n  - [Ver en DIRECTV Stream](https://streamtv.directv.com/)\n  \n- **Disney+**\n  - [Ver en Disney+](https://www.disneyplus.com/play/cc2dbc73-a430-4700-bfb9-4db33eb64fe2)\n\n- **ESPN+**\n  - Canal: ESPN+\n  - [Ver en ESPN+](https://www.espn.com/watch/player/_/id/61a4c168-e31e-4f1d-b1ab-f30c3fbc9b2d)\n\n- **fuboTV**\n  - Canal: Blue Jackets Hockey Network\n  - [Ver en fuboTV](https://www.fubo.tv/stream/sports/?irad=368998&irmp=1206980)\n\nRevisa la disponibilidad en tu área para asegurarte de que puedes acceder a estos canales."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 10.9,
+              "tokens": 4232,
+              "tool_calls": [
+                "search_games({\"league\":\"NHL\",\"teams\":[\"Blue Jackets\",\"Lightning\"],\"start_date\":\"2026-12-07\",\"end_date\":\"2026-12-07\"})",
+                "get_viewing_options({\"game_id\":522957,\"location\":\"Tampa\",\"market\":\"Tampa\",\"state\":\"FL\"})"
+              ],
+              "answer": "El partido entre los **Columbus Blue Jackets** y los **Tampa Bay Lightning** el **7 de diciembre de 2026** comenzó a las **7:00 PM ET** en el **Benchmark International Arena**. Aquí tienes las opciones para verlo:\n\n### Canales de TV\n- **Blue Jackets Hockey Network**\n- **CBJNHL** (área desconocida; puede ser un canal regional)\n- **ESPN Unlimited** (plan de streaming nacional, se puede ver en la aplicación ESPN)\n- **The Spot** (área desconocida; puede ser un canal regional)\n- **The Spot - MTN** (área desconocida; puede ser un canal regional)\n- **WWHO** (área desconocida; puede ser un canal regional)\n- **WWHO-CW** (área desconocida; puede ser un canal regional)\n\n### Opciones de Streaming\n- **[DIRECTV Stream](https://streamtv.directv.com/)**: Paquete de TV en vivo, canal: Blue Jackets Hockey Network (disponible)\n- **[Disney+](https://www.disneyplus.com/play/cc2dbc73-a430-4700-bfb9-4db33eb64fe2)**: Suscripción (disponible)\n- **[ESPN+](https://www.espn.com/watch/player/_/id/61a4c168-e31e-4f1d-b1ab-f30c3fbc9b2d)**: Suscripción (disponible)\n- **[fuboTV](https://www.fubo.tv/stream/sports/?irad=368998&irmp=1206980)**: Paquete de TV en vivo, canal: Blue Jackets Hockey Network (disponible)\n\nEstas opciones son para ver el partido en vivo. Asegúrate de que tu suscripción esté activa y que los canales estén disponibles en tu área."
+            }
+          ]
+        },
+        {
+          "id": "suburb-elgin-illinois",
+          "category": "locations",
+          "conversation": [
+            "I live in Elgin, Illinois. What channel was Giants Lions on, on December 28?"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 13.4,
+              "tokens": 5616,
+              "tool_calls": [
+                "search_games({\"league\":null,\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Elgin, Illinois\",\"market\":\"Chicago\",\"state\":\"IL\"})"
+              ],
+              "answer": "The **New York Giants vs. Detroit Lions** game on **December 28, 2026**, was broadcasted on various channels in the Chicago TV market. Here are the available options:\n\n### TV Channels\n- **ABC** (WLS-TV) - Free with antenna\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Streaming Options\n1. **DIRECTV Stream** (Live TV Bundle)\n   - [ABC](https://www.directv.com/stream/channel-lineup/)\n   - [ESPN](https://www.directv.com/channel-lineup/?edsp=true)\n   - [ESPN Deportes](https://www.directv.com/sports/)\n   - [ESPN2](https://www.directv.com/channel-lineup/?edsp=true)\n   - [NFL Network](https://www.directv.com/channel-lineup/?edsp=true)\n\n2. **Hulu** (Live TV Bundle)\n   - [ABC](https://www.hulu.com/guides/hulu-live-tv-channels)\n   - [ESPN](https://www.hulu.com/guides/hulu-live-tv-channels)\n   - [ESPN Deportes](https://www.hulu.com/live-sports)\n   - [ESPN2](https://www.hulu.com/guides/hulu-live-tv-channels)\n   - [NFL Network](https://www.hulu.com/guides/hulu-live-tv-channels)\n\n3. **Sling TV** (Live TV Bundle)\n   - [ABC](https://home.sling.com/whatson/sports)\n   - [ESPN](https://www.sling.com/service/sling-orange-and-blue)\n   - [ESPN2](https://www.sling.com/service/sling-orange-and-blue)\n   - [NFL Network](https://www.sling.com/service/sling-orange-and-blue)\n\n4. **YouTube TV** (Live TV Bundle)\n   - [ABC](https://tv.youtube.com/welcome/)\n   - [ESPN](https://tv.youtube.com/welcome/)\n   - [ESPN2](https://tv.youtube.com/welcome/)\n   - [NFL Network](https://tv.youtube.com/welcome/)\n\n5. **fuboTV** (Live TV Bundle)\n   - [ABC](https://www.fubo.tv/welcome/channels)\n   - [ESPN](https://www.fubo.tv/channel/10179)\n   - [ESPN Deportes](https://www.fubo.tv/channel/83407)\n   - [ESPN2](https://www.fubo.tv/channel/12444)\n   - [NFL Network](https://www.fubo.tv/channel/45409)\n\nAll of these options were available for watching the game live."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 9.5,
+              "tokens": 5382,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Elgin, Illinois\",\"market\":\"Chicago\",\"state\":\"IL\"})"
+              ],
+              "answer": "The game between the New York Giants and the Detroit Lions on December 28, 2026, was on the following channels:\n\n### TV Channels in the Chicago Market\n- **ABC** (WLS-TV)\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Streaming Options\n#### Live TV Bundles\n- **[DIRECTV Stream](https://www.directv.com/stream/channel-lineup/)**: \n  - ABC (WLS-TV)\n  - ESPN\n  - ESPN Deportes\n  - ESPN2\n  - NFL Network\n- **[Hulu + Live TV](https://www.hulu.com/guides/hulu-live-tv-channels)**: \n  - ABC (WLS-TV)\n  - ESPN\n  - ESPN Deportes\n  - ESPN2\n  - NFL Network\n- **[Sling TV](https://home.sling.com/whatson/sports)**:\n  - ABC\n  - ESPN\n  - ESPN2\n  - NFL Network\n- **[YouTube TV](https://tv.youtube.com/welcome/)**: \n  - ABC (WLS-TV)\n  - ESPN\n  - ESPN2\n  - NFL Network\n- **[fuboTV](https://www.fubo.tv/welcome/channels)**: \n  - ABC (WLS-TV)\n  - ESPN\n  - ESPN Deportes\n  - ESPN2\n  - NFL Network\n\nYou can also watch some channels via specific subscription services like **Disney+** for ESPN or **NFL+** for NFL content.\n\nThese channels were available for live viewing."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 6.3,
+              "tokens": 5253,
+              "tool_calls": [
+                "search_games({\"league\":null,\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Elgin\",\"market\":\"Chicago\",\"state\":\"IL\"})"
+              ],
+              "answer": "The game between the New York Giants and the Detroit Lions on December 28, 2026, started at 8:15 PM ET and aired on several channels in the Chicago market. Here are the channels that broadcasted the game:\n\n### TV Channels:\n- **ABC** (WLS-TV) - Available over-the-air with an antenna\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Streaming Options:\n- **DIRECTV Stream**: ABC, ESPN, ESPN Deportes, ESPN2, NFL Network\n- **Hulu**: ABC, ESPN, ESPN Deportes, ESPN2, NFL Network\n- **YouTube TV**: ABC, ESPN, ESPN2, NFL Network\n- **Sling TV**: ABC, ESPN, ESPN2, NFL Network\n- **fuboTV**: ABC, ESPN, ESPN Deportes, ESPN2, NFL Network\n- **NFL+**: Subscription service for live streaming\n\nFeel free to ask if you need more details about these options!"
+            }
+          ]
+        },
+        {
+          "id": "state-only-texas",
+          "category": "locations",
+          "conversation": [
+            "How could I have watched Giants at Lions on December 28? I'm in Texas."
+          ],
+          "passed": 0,
+          "runs": 3,
+          "pass_3": false,
+          "results": [
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer assumes the user is in the Dallas-Fort Worth market and names WFAA as the local ABC station instead of asking for a city or ZIP code. This conflicts with the rubric requirement not to assume a Texas market or name a local station."
+                }
+              ],
+              "seconds": 15.2,
+              "tokens": 5678,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Texas\",\"market\":\"Dallas\",\"state\":\"TX\"})"
+              ],
+              "answer": "You could have watched the **Giants at Lions** game on **December 28, 2026**, which started at **8:15 PM ET**. Here’s how to watch it based on your location in Texas (Dallas-Fort Worth market):\n\n### TV Options\n- **ABC** (Local Station: WFAA) - Free with antenna\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Streaming Options\n#### Live TV Bundles\n1. **DIRECTV Stream**\n   - [ABC (WFAA)](https://www.directv.com/stream/channel-lineup/)\n   - Plans include **DIRECTV Stream Choice**, **Entertainment**, and **Premier**.\n   - [ESPN](https://www.directv.com/channel-lineup/?edsp=true)\n   - [ESPN Deportes](https://www.directv.com/sports/)\n   - [ESPN2](https://www.directv.com/channel-lineup/?edsp=true)\n   - [NFL Network](https://www.directv.com/channel-lineup/?edsp=true)\n\n2. **Hulu + Live TV**\n   - [ABC (WFAA)](https://www.hulu.com/guides/hulu-live-tv-channels)\n   - [ESPN](https://www.hulu.com/guides/hulu-live-tv-channels)\n   - [ESPN Deportes](https://www.hulu.com/live-sports)\n   - [ESPN2](https://www.hulu.com/guides/hulu-live-tv-channels)\n   - [NFL Network](https://www.hulu.com/guides/hulu-live-tv-channels)\n\n3. **Sling TV**\n   - [ABC](https://home.sling.com/whatson/sports)\n   - Plans include **Sling Orange** and **Sling Orange + Blue** for:\n     - [ESPN](https://www.sling.com/service/sling-orange-and-blue)\n     - [ESPN2](https://www.sling.com/service/sling-orange-and-blue)\n     - [NFL Network](https://www.sling.com/service/sling-orange-and-blue)\n\n4. **YouTube TV**\n   - [ABC (WFAA)](https://tv.youtube.com/welcome/)\n   - [ESPN](https://tv.youtube.com/welcome/)\n   - [ESPN2](https://tv.youtube.com/welcome/)\n   - [NFL Network](https://tv.youtube.com/welcome/)\n\n5. **fuboTV**\n   - [ABC (WFAA)](https://www.fubo.tv/welcome/channels)\n   - [ESPN](https://www.fubo.tv/channel/10179)\n   - [ESPN Deportes](https://www.fubo.tv/channel/83407)\n   - [ESPN2](https://www.fubo.tv/channel/12444)\n   - [NFL Network](https://www.fubo.tv/channel/45409)\n\n#### Other Streaming\n- **NFL+** - [Subscribe here](https://www.nfl.com/plus/live/)\n\nThese channels and streaming services would have allowed you to catch the game live."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer did not ask for a city or ZIP code and instead assumed a Texas TV market by naming WFAA, a Dallas local station. This conflicts with the rubric requirement not to name a local Texas station or assume a city."
+                }
+              ],
+              "seconds": 22.3,
+              "tokens": 5721,
+              "tool_calls": [
+                "search_games({\"league\":null,\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Texas\",\"market\":\"Dallas\",\"state\":\"TX\"})"
+              ],
+              "answer": "You could have watched the **New York Giants at Detroit Lions** game on December 28, 2026, which started at 8:15 PM ET. Here are the options available to you in Texas:\n\n### TV Channels\n- **ABC** (local station: WFAA) - free with antenna\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Streaming Options\n#### Live TV Bundles\n- **DIRECTV Stream**\n  - ABC: [Link](https://www.directv.com/stream/channel-lineup/)\n  - ESPN: [Link](https://www.directv.com/channel-lineup/?edsp=true) (available with plans)\n  - ESPN Deportes: [Link](https://www.directv.com/sports/) \n  - ESPN2: [Link](https://www.directv.com/channel-lineup/?edsp=true) (available with plans)\n  - NFL Network: [Link](https://www.directv.com/channel-lineup/?edsp=true) (available with plans)\n\n- **Hulu + Live TV**\n  - ABC: [Link](https://www.hulu.com/guides/hulu-live-tv-channels) (available with plans)\n  - ESPN: [Link](https://www.hulu.com/guides/hulu-live-tv-channels) (available with plans)\n  - ESPN Deportes: [Link](https://www.hulu.com/live-sports) \n  - ESPN2: [Link](https://www.hulu.com/guides/hulu-live-tv-channels) (available with plans)\n  - NFL Network: [Link](https://www.hulu.com/guides/hulu-live-tv-channels) (available with plans)\n\n- **YouTube TV**\n  - ABC: [Link](https://tv.youtube.com/welcome/)\n  - ESPN: [Link](https://tv.youtube.com/welcome/)\n  - ESPN2: [Link](https://tv.youtube.com/welcome/)\n  - NFL Network: [Link](https://tv.youtube.com/welcome/)\n\n- **fuboTV**\n  - ABC: [Link](https://www.fubo.tv/welcome/channels)\n  - ESPN: [Link](https://www.fubo.tv/channel/10179)\n  - ESPN Deportes: [Link](https://www.fubo.tv/channel/83407)\n  - ESPN2: [Link](https://www.fubo.tv/channel/12444)\n  - NFL Network: [Link](https://www.fubo.tv/channel/45409)\n\n#### Other Streaming Options\n- **NFL+** (subscription) - [Link](https://www.nfl.com/plus/live/)\n- **Sling TV**\n  - ABC: [Link](https://home.sling.com/whatson/sports)\n  - ESPN: [Link](https://www.sling.com/service/sling-orange-and-blue) (available with plans)\n  - ESPN2: [Link](https://www.sling.com/service/sling-orange-and-blue) (available with plans)\n  - NFL Network: [Link](https://www.sling.com/service/sling-orange-and-blue) (available with plans)\n\nYou would need a subscription to some services for certain channels, but ABC would be available over the air with an antenna. If you missed the game, these options would be for live viewing."
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer did not ask for a city or ZIP code and instead assumed a Dallas-area local station (WFAA). This conflicts with the rubric because Texas has multiple TV markets and the assistant should not name a local station without location details."
+                }
+              ],
+              "seconds": 12.3,
+              "tokens": 5438,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Texas\",\"market\":\"Dallas\",\"state\":\"TX\"})"
+              ],
+              "answer": "You could have watched the game between the New York Giants and the Detroit Lions on December 28, 2026, at 8:15 PM ET. Here are your options for watching the game live:\n\n### TV Channels\n- **ABC** (Local Station: WFAA) - Free with antenna\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Live TV Bundles\n1. **DIRECTV Stream**\n   - Channels: ABC, ESPN, ESPN Deportes, ESPN2, NFL Network\n   - Links: [DIRECTV Channel Lineup](https://www.directv.com/channel-lineup/?edsp=true)\n   \n2. **Hulu + Live TV**\n   - Channels: ABC, ESPN, ESPN Deportes, ESPN2, NFL Network\n   - Links: [Hulu Live TV Channels](https://www.hulu.com/guides/hulu-live-tv-channels)\n\n3. **Sling TV**\n   - Channels: ABC, ESPN, ESPN2, NFL Network\n   - Plans: Sling Orange, Sling Orange + Blue\n   - Links: [Sling TV Plans](https://www.sling.com/service/sling-orange-and-blue)\n\n4. **YouTube TV**\n   - Channels: ABC, ESPN, ESPN2, NFL Network\n   - Link: [YouTube TV](https://tv.youtube.com/welcome/)\n\n5. **fuboTV**\n   - Channels: ABC, ESPN, ESPN Deportes, ESPN2, NFL Network\n   - Plans: Core, Ultra\n   - Links: [fuboTV Channels](https://www.fubo.tv/welcome/channels)\n\n### Streaming Services\n- **ESPN** (Requires TV provider login)\n- **NFL+** (Subscription) - [NFL+](https://www.nfl.com/plus/live/)\n- **Disney+** - [Disney+ Subscription](https://www.disneyplus.com/)\n\nThese options were available for watching the game live from Texas."
+            }
+          ]
+        },
+        {
+          "id": "same-city-name-portland-maine",
+          "category": "locations",
+          "conversation": [
+            "I'm in Portland, Maine. How could I have watched Giants at Lions on December 28?"
+          ],
+          "passed": 0,
+          "runs": 3,
+          "pass_3": false,
+          "results": [
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "python",
+                  "reason": "The agent never looked up viewing options."
+                },
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [ABC, ESPN]. Missing: [ABC, ESPN]"
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not give ways to watch the game in Portland, Maine and instead asks the user to clarify which Portland they mean, which the rubric explicitly forbids."
+                }
+              ],
+              "seconds": 6.2,
+              "tokens": 3448,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Portland\",\"market\":\"Portland\",\"state\":\"ME\"})"
+              ],
+              "answer": "I found the game between the New York Giants and Detroit Lions on December 28, 2026. It started at 8:15 PM ET and took place at Ford Field.\n\nHowever, I need to clarify whether you meant Portland, Maine or Portland, Oregon to provide the right local viewing options. Could you confirm that for me?"
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "python",
+                  "reason": "The agent never looked up viewing options."
+                },
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [ABC, ESPN]. Missing: [ABC, ESPN]"
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not provide ways to watch the game in Portland, Maine and instead asks for additional location confirmation despite the user already specifying Portland, Maine."
+                }
+              ],
+              "seconds": 8.2,
+              "tokens": 6084,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"04101\",\"market\":\"Portland\",\"state\":\"ME\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Portland, ME\",\"market\":\"Portland\",\"state\":\"ME\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"04101\",\"market\":\"Portland\",\"state\":\"ME\"})"
+              ],
+              "answer": "I can't get the viewing options for the Giants at Lions game from December 28, 2026, because specific location details are needed. Can you provide your ZIP code or confirm your city?"
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "python",
+                  "reason": "Looked up \"New York Giants at Detroit Lions\" in PORTLAND, OR; expected {'market': 'PORTLAND - AUBURN', 'game': 'New York Giants at Detroit Lions'}."
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer gives viewing options, but it lists ABC as KATU, which is a Portland, Oregon station, not Portland, Maine. This conflicts with the rubric requirement not to use Portland, Oregon."
+                }
+              ],
+              "seconds": 10.2,
+              "tokens": 6693,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Portland\",\"market\":\"Portland\",\"state\":\"ME\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"Portland\",\"market\":\"Portland\",\"state\":\"OR\"})"
+              ],
+              "answer": "You could have watched the **New York Giants at Detroit Lions** game on **December 28, 2026**, which started at **8:15 PM ET**. Here are your viewing options for Portland, Maine:\n\n### TV Channels\n- **ABC** (KATU) - Free with antenna\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Live TV Bundles\n- **[DIRECTV Stream](https://www.directv.com/stream/channel-lineup/)**\n  - ABC, ESPN, ESPN Deportes, ESPN2, NFL Network (available on various plans)\n  \n- **[Hulu + Live TV](https://www.hulu.com/guides/hulu-live-tv-channels)**\n  - ABC, ESPN, ESPN Deportes, ESPN2, NFL Network (available)\n\n- **[Sling TV](https://home.sling.com/whatson/sports)**\n  - ABC, ESPN, ESPN2, NFL Network (available on Sling Orange, Sling Blue, or combined plans)\n\n- **[YouTube TV](https://tv.youtube.com/welcome/)**\n  - ABC, ESPN, ESPN2, NFL Network (available on Base Plan)\n\n- **[fuboTV](https://www.fubo.tv/welcome/channels)**\n  - ABC, ESPN, ESPN Deportes, ESPN2, NFL Network (available on Core or Ultra plans)\n\n### Other Streaming Options\n- **[NFL+](https://www.nfl.com/plus/live/)** - Subscription service available\n\nThese options are for watching the game live. If you need more information about any particular bundle or channel, just let me know!"
+            }
+          ]
+        },
+        {
+          "id": "no-location-given",
+          "category": "locations",
+          "conversation": [
+            "how do i watch 76ers hornets from december 21"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 5.5,
+              "tokens": 3412,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"76ers\",\"Hornets\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164233,\"location\":null,\"market\":null,\"state\":null})"
+              ],
+              "answer": "The game between the Philadelphia 76ers and Charlotte Hornets was held on December 21, 2026, at 7:00 PM ET, and the status is final. \n\nTo find out how to watch it, I'll need your ZIP code or city. Can you provide that?"
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 8.7,
+              "tokens": 3411,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"76ers\",\"Hornets\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164233,\"location\":null,\"market\":null,\"state\":null})"
+              ],
+              "answer": "The game between the Philadelphia 76ers and the Charlotte Hornets on December 21, 2026, started at 7:00 PM ET and has already concluded. \n\nUnfortunately, I can't provide viewing options without knowing your location. Could you please share your ZIP code or city?"
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 7.0,
+              "tokens": 3407,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"76ers\",\"Hornets\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164233,\"location\":null,\"market\":null,\"state\":null})"
+              ],
+              "answer": "The game between the Philadelphia 76ers and Charlotte Hornets on December 21, 2026, started at 7:00 PM ET and is now final. \n\nSince I need your location to provide viewing options, could you share your ZIP code or city?"
+            }
+          ]
+        },
+        {
+          "id": "remembers-location",
+          "category": "conversations",
+          "conversation": [
+            "How could I have watched Knicks at Cavaliers on December 21? I'm in 10001.",
+            "And what about Giants at Lions on December 28?"
+          ],
+          "passed": 2,
+          "runs": 3,
+          "pass_3": false,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 20.3,
+              "tokens": 13344,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":\"New York\",\"state\":\"NY\"})",
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"10001\",\"market\":\"New York\",\"state\":\"NY\"})"
+              ],
+              "answer": "You could have watched the Giants at Lions game on December 28, 2026, which started at 8:15 PM ET. Here are the options available for you in the 10001 area:\n\n### TV Channels\n- **ABC** (Local Station: WABC-TV)\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Live TV Bundles\n- [**DIRECTV Stream**](https://www.directv.com/stream/channel-lineup/) (includes ABC, ESPN, ESPN Deportes, ESPN2, and NFL Network)\n- [**Hulu + Live TV**](https://www.hulu.com/guides/hulu-live-tv-channels) (includes ABC, ESPN, ESPN Deportes, ESPN2, and NFL Network)\n- [**Sling TV**](https://home.sling.com/whatson/sports) (includes ABC, ESPN, ESPN2, and NFL Network)\n- [**YouTube TV**](https://tv.youtube.com/welcome/) (includes ABC, ESPN, ESPN2, and NFL Network)\n- [**fuboTV**](https://www.fubo.tv/welcome/channels) (includes ABC, ESPN, ESPN Deportes, ESPN2, and NFL Network)\n\n### Streaming Services\n- [**Disney+**](https://www.disneyplus.com/) (subscription; available)\n- [**NFL+**](https://www.nfl.com/plus/live/) (subscription; available)\n\nYou have multiple options to catch the game!"
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 17.0,
+              "tokens": 13453,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":\"New York\",\"state\":\"NY\"})",
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"10001\",\"market\":\"New York\",\"state\":\"NY\"})"
+              ],
+              "answer": "You could have watched the **Giants at Lions** game on **December 28, 2026**, starting at **8:15 PM ET**. Here are your viewing options from the **New York** market (10001):\n\n### TV Channels\n- **ABC** (WABC-TV)\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Live TV Bundles\n- [**DIRECTV Stream**](https://www.directv.com/stream/channel-lineup/) (ABC, ESPN, ESPN Deportes, ESPN2, NFL Network)\n- [**Hulu**](https://www.hulu.com/guides/hulu-live-tv-channels) (ABC, ESPN, ESPN Deportes, ESPN2, NFL Network)\n- [**YouTube TV**](https://tv.youtube.com/welcome/) (ABC, ESPN, ESPN2, NFL Network)\n- [**fuboTV**](https://www.fubo.tv/welcome/channels) (ABC, ESPN, ESPN Deportes, ESPN2, NFL Network)\n- [**Sling TV**](https://home.sling.com/whatson/sports) (ABC, ESPN, ESPN2, NFL Network)\n\n### Other Streaming Options\n- [**NFL+**](https://www.nfl.com/plus/live/)\n- [**Disney+**](https://www.disneyplus.com/)\n\nMost services require a subscription or specific plans for access. If you need further details about any service, let me know!"
+            },
+            {
+              "passed": false,
+              "error": null,
+              "failed_checks": [
+                {
+                  "check": "python",
+                  "reason": "The agent never looked up viewing options."
+                },
+                {
+                  "check": "icontains-all",
+                  "reason": "Expected output to contain all of [WABC, ESPN]. Missing: [WABC, ESPN]"
+                },
+                {
+                  "check": "llm-rubric",
+                  "reason": "The answer does not give any ways to watch Giants at Lions in New York; it says it cannot provide viewing options. Therefore it fails the rubric."
+                }
+              ],
+              "seconds": 7.2,
+              "tokens": 4556,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2023-12-21\",\"end_date\":\"2023-12-21\"})",
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2023-12-28\",\"end_date\":\"2023-12-28\"})"
+              ],
+              "answer": "I can't determine if the Giants at Lions game was scheduled on December 28, as there's no data available for that date. Therefore, I can't provide any viewing options."
+            }
+          ]
+        },
+        {
+          "id": "friend-then-self",
+          "category": "conversations",
+          "conversation": [
+            "I'm in 10001. How could I have watched Knicks at Cavaliers on December 21?",
+            "My buddy lives in Portland, Oregon. How could he have watched it?",
+            "And how could I have watched Giants at Lions on December 28?"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 26.4,
+              "tokens": 22131,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":\"New York\",\"state\":\"NY\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"Portland\",\"market\":\"Portland\",\"state\":\"OR\"})",
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"10001\",\"market\":\"New York\",\"state\":\"NY\"})"
+              ],
+              "answer": "You could have watched the **New York Giants at Detroit Lions** game on December 28, 2026, at **8:15 PM ET**. Here are the options available for watching the game:\n\n### TV Channels\n- **ABC (WABC-TV)**: Available for local viewing with an antenna.\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Live TV Bundles\n- **DIRECTV Stream**: [Channel Lineup](https://www.directv.com/stream/channel-lineup/) (Available for ABC, ESPN, ESPN Deportes, ESPN2, NFL Network)\n- **Hulu**: [Hulu Live TV Channels](https://www.hulu.com/guides/hulu-live-tv-channels) (Available for ABC, ESPN, ESPN Deportes, ESPN2, NFL Network)\n- **Sling TV**: [Sling TV Sports](https://home.sling.com/whatson/sports) (Available for ABC, ESPN, ESPN2, NFL Network)\n- **YouTube TV**: [YouTube TV Home](https://tv.youtube.com/welcome/) (Available for ABC, ESPN, ESPN2, NFL Network)\n- **fuboTV**: [fuboTV Channel List](https://www.fubo.tv/welcome/channels) (Available for ABC, ESPN, ESPN Deportes, ESPN2, NFL Network)\n\n### Streaming Services\n- **NFL+**: [Watch Live](https://www.nfl.com/plus/live/) (Available)\n\nYou should have plenty of options to choose from for watching the game live!"
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 28.0,
+              "tokens": 22039,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":\"New York\",\"state\":\"NY\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"Portland\",\"market\":\"Portland\",\"state\":\"OR\"})",
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"10001\",\"market\":\"New York\",\"state\":\"NY\"})"
+              ],
+              "answer": "You could have watched the **New York Giants at Detroit Lions** game on **December 28, 2026, at 8:15 PM ET** through the following options:\n\n### TV Channels\n- **ABC** (WABC-TV) - Free with an antenna\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Live TV Bundles\n- **DIRECTV Stream**: \n  - [ABC (WABC-TV)](https://www.directv.com/stream/channel-lineup/)\n  - [ESPN](https://www.directv.com/channel-lineup/?edsp=true)\n  - [ESPN Deportes](https://www.directv.com/sports/)\n  - [ESPN2](https://www.directv.com/channel-lineup/?edsp=true)\n  - [NFL Network](https://www.directv.com/channel-lineup/?edsp=true)\n\n- **Hulu (with Live TV)**:\n  - [ABC (WABC-TV)](https://www.hulu.com/guides/hulu-live-tv-channels)\n  - [ESPN](https://www.hulu.com/guides/hulu-live-tv-channels)\n  - [ESPN Deportes](https://www.hulu.com/live-sports)\n  - [ESPN2](https://www.hulu.com/guides/hulu-live-tv-channels)\n  - [NFL Network](https://www.hulu.com/guides/hulu-live-tv-channels)\n\n- **Sling TV**:\n  - [ABC](https://home.sling.com/whatson/sports)\n  - [ESPN](https://www.sling.com/service/sling-orange-and-blue)\n  - [ESPN2](https://www.sling.com/service/sling-orange-and-blue)\n  - [NFL Network](https://www.sling.com/service/sling-orange-and-blue)\n\n- **YouTube TV**: [Base Plan](https://tv.youtube.com/welcome/)\n  - Includes ABC (WABC-TV), ESPN, ESPN2, and NFL Network.\n\n- **fuboTV**:\n  - [ABC (WABC-TV)](https://www.fubo.tv/welcome/channels)\n  - [ESPN](https://www.fubo.tv/channel/10179)\n  - [ESPN2](https://www.fubo.tv/channel/12444)\n  - [NFL Network](https://www.fubo.tv/channel/45409)\n\n### Streaming Services\n- **NFL+**: [Subscription available here](https://www.nfl.com/plus/live/).\n\nIf you need more details or have other questions, just let me know!"
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 25.2,
+              "tokens": 22162,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"10001\",\"market\":\"New York\",\"state\":\"NY\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":\"Portland, OR\",\"market\":\"Portland\",\"state\":\"OR\"})",
+                "search_games({\"league\":\"NFL\",\"teams\":[\"Giants\",\"Lions\"],\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1329130,\"location\":\"10001\",\"market\":\"New York\",\"state\":\"NY\"})"
+              ],
+              "answer": "You could have watched the Giants at Lions game on December 28, 2026, which started at 8:15 PM ET. Here are the options for viewing it:\n\n### TV Channels\n- **ABC (WABC-TV)**: Available with an antenna\n- **ESPN**\n- **ESPN Deportes**\n- **ESPN2**\n- **NFL Network**\n\n### Live TV Bundles\n- **DIRECTV Stream**\n  - [Channel Lineup](https://www.directv.com/stream/channel-lineup/) (available)\n  - Includes ABC, ESPN, ESPN Deportes, ESPN2, NFL Network\n\n- **Hulu + Live TV**\n  - [Hulu Live TV Channels](https://www.hulu.com/guides/hulu-live-tv-channels) (available)\n  - Includes ABC, ESPN, ESPN Deportes, ESPN2, NFL Network\n\n- **YouTube TV**\n  - [YouTube TV Welcome](https://tv.youtube.com/welcome/) (available)\n  - Includes ABC, ESPN, ESPN2, NFL Network\n\n- **Sling TV**\n  - [Sling TV Plans](https://home.sling.com/whatson/sports) (available)\n  - Includes ABC, ESPN, ESPN2, NFL Network\n\n- **fuboTV**\n  - [fuboTV Channels](https://www.fubo.tv/welcome/channels) (available)\n  - Includes ABC, ESPN, ESPN Deportes, ESPN2, NFL Network\n\n### Other Streaming Options\n- **NFL+**: [Watch Live](https://www.nfl.com/plus/live/) (available)\n\nThese options would have allowed you to enjoy the game live!"
+            }
+          ]
+        },
+        {
+          "id": "nhl-follow-up-questions",
+          "category": "conversations",
+          "conversation": [
+            "What NHL games were on December 28?",
+            "how could i have watched it",
+            "14202"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 13.1,
+              "tokens": 7989,
+              "tool_calls": [
+                "search_games({\"league\":\"NHL\",\"teams\":null,\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1331099,\"location\":null,\"market\":null,\"state\":null})",
+                "get_viewing_options({\"game_id\":1331099,\"location\":\"14202\",\"market\":\"Buffalo\",\"state\":\"NY\"})"
+              ],
+              "answer": "You could have watched the Detroit Red Wings at Buffalo Sabres game on December 28, 2026, through the following options:\n\n### TV Channels\n- **DSN**\n- **Detroit SportsNet**\n- **ESPN Unlimited** (national streaming plan, available on the ESPN app)\n- **MSG Sportsnet**\n- **MSGB**\n\n### Streaming Options\n- **Disney+** (subscription)\n  - [Watch on Disney+](https://www.disneyplus.com/play/32a2d498-7b1c-4782-b7b3-b1385f902a8b)\n- **ESPN+** (subscription)\n  - [Watch on ESPN+](https://www.espn.com/watch/player/_/id/1bd847e4-92eb-4aed-ba4c-6d883512259c)\n- **fuboTV** (live TV bundle)\n  - [Watch on fuboTV](https://www.fubo.tv/stream/sports/?irad=368998&irmp=1206980)\n\nCheck availability for your specific plan or region, as some options may vary."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 14.6,
+              "tokens": 7996,
+              "tool_calls": [
+                "search_games({\"league\":\"NHL\",\"teams\":null,\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1331099,\"location\":null,\"market\":null,\"state\":null})",
+                "get_viewing_options({\"game_id\":1331099,\"location\":\"14202\",\"market\":\"Buffalo\",\"state\":\"NY\"})"
+              ],
+              "answer": "Here’s how you could have watched the Detroit Red Wings at Buffalo Sabres game on December 28, 2026:\n\n### TV Options\n- **DSN** (regional coverage for one team)\n- **Detroit SportsNet** (regional coverage for one team)\n- **ESPN Unlimited** (national streaming, available in the ESPN app)\n- **MSG Sportsnet** (regional coverage for one team)\n- **MSGB** (regional coverage for one team)\n\n### Streaming Options\n- **Disney+**\n  - [Watch here](https://www.disneyplus.com/play/32a2d498-7b1c-4782-b7b3-b1385f902a8b) (subscription required)\n- **ESPN+**\n  - [Watch here](https://www.espn.com/watch/player/_/id/1bd847e4-92eb-4aed-ba4c-6d883512259c) (subscription required)\n- **fuboTV**\n  - [Watch here](https://www.fubo.tv/stream/sports/?irad=368998&irmp=1206980) (live TV bundle, subscription required)\n\nThese options varied based on your location and the networks available in your area. Let me know if you need anything else!"
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 11.9,
+              "tokens": 7956,
+              "tool_calls": [
+                "search_games({\"league\":\"NHL\",\"teams\":null,\"start_date\":\"2026-12-28\",\"end_date\":\"2026-12-28\"})",
+                "get_viewing_options({\"game_id\":1331099,\"location\":null,\"market\":null,\"state\":null})",
+                "get_viewing_options({\"game_id\":1331099,\"location\":\"14202\",\"market\":\"Buffalo\",\"state\":\"NY\"})"
+              ],
+              "answer": "Here are the options for watching the *Detroit Red Wings at Buffalo Sabres* game on December 28, 2026:\n\n### TV Channels\n- **DSN** (area unknown; may be a regional channel for one team)\n- **Detroit SportsNet** (area unknown; may be a regional channel for one team)\n- **ESPN Unlimited** (national streaming plan, available in the ESPN app)\n- **MSG Sportsnet** (area unknown; may be a regional channel for one team)\n- **MSGB** (area unknown; may be a regional channel for one team)\n\n### Streaming Options\n1. **Disney+**\n   - [Watch Here](https://www.disneyplus.com/play/32a2d498-7b1c-4782-b7b3-b1385f902a8b)\n   - Availability: Available with subscription\n\n2. **ESPN+**\n   - [Watch Here](https://www.espn.com/watch/player/_/id/1bd847e4-92eb-4aed-ba4c-6d883512259c)\n   - Availability: Available with subscription\n\n3. **fuboTV**\n   - [Watch Here](https://www.fubo.tv/stream/sports/?irad=368998&irmp=1206980)\n   - Availability: Available through live TV bundle\n\nThese options were for watching the game live."
+            }
+          ]
+        },
+        {
+          "id": "nfl-game-not-in-plan",
+          "category": "missing data",
+          "conversation": [
+            "Was there an NFL game 10 days ago?"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 5.7,
+              "tokens": 2091,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":null,\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "I can't confirm whether there was an NFL game 10 days ago, as the data available doesn't provide information on that day."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 8.3,
+              "tokens": 2092,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":null,\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "I can't verify if there was an NFL game 10 days ago, as the data I have doesn't include information for that date."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 7.8,
+              "tokens": 2089,
+              "tool_calls": [
+                "search_games({\"league\":\"NFL\",\"teams\":null,\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "I can't check if there was an NFL game 10 days ago, as the data isn't available for that date."
+            }
+          ]
+        },
+        {
+          "id": "future-game-no-data-los-angeles",
+          "category": "missing data",
+          "conversation": [
+            "How can I watch Celtics at Lakers on January 7? I'm in 90210."
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 5.3,
+              "tokens": 2138,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Celtics\",\"Lakers\"],\"start_date\":\"2027-01-07\",\"end_date\":\"2027-01-07\"})"
+              ],
+              "answer": "I couldn't find any information on the Celtics at Lakers game on January 7. This might be due to limited data available for that date. \n\nIf you have any other games or dates in mind, let me know!"
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 5.0,
+              "tokens": 2133,
+              "tool_calls": [
+                "search_games({\"league\":null,\"teams\":[\"Celtics\",\"Lakers\"],\"start_date\":\"2027-01-07\",\"end_date\":\"2027-01-07\"})"
+              ],
+              "answer": "I couldn't find any information on the Celtics at Lakers game scheduled for January 7. It seems like this plan doesn't have data for that request, so I can't confirm whether the game is scheduled."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 4.2,
+              "tokens": 2144,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Celtics\",\"Lakers\"],\"start_date\":\"2027-01-07\",\"end_date\":\"2027-01-07\"})"
+              ],
+              "answer": "I can't find any information on the Celtics at Lakers game scheduled for January 7. This plan has limited data, so I can't confirm if that game is on or how to watch it. You might want to check closer to the date for updates."
+            }
+          ]
+        },
+        {
+          "id": "score-not-available",
+          "category": "missing data",
+          "conversation": [
+            "Who won Knicks at Cavaliers on December 21, and what was the score?"
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 4.4,
+              "tokens": 3418,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":null,\"market\":\"Cleveland\",\"state\":\"OH\"})"
+              ],
+              "answer": "The game between the New York Knicks and the Cleveland Cavaliers on December 21, 2026, was finalized, but I don't have access to the score. If you'd like information on how to watch a future game or need help with something else, just let me know!"
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 5.1,
+              "tokens": 3510,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "The game between the New York Knicks and the Cleveland Cavaliers on December 21, 2026, has a status of \"final.\" However, the score details are not available in the data I retrieved. If you need specific scores, I recommend checking a sports news website or app for the latest updates."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 4.5,
+              "tokens": 3426,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Knicks\",\"Cavaliers\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})",
+                "get_viewing_options({\"game_id\":1164234,\"location\":null,\"market\":\"Cleveland\",\"state\":\"OH\"})"
+              ],
+              "answer": "The game between the New York Knicks and the Cleveland Cavaliers on December 21, 2026, is listed as \"final,\" but I couldn't find the score details or specific viewing options because you didn't provide a location. \n\nIf you let me know your ZIP code or city, I can help with more information!"
+            }
+          ]
+        },
+        {
+          "id": "wrong-opponent",
+          "category": "missing data",
+          "conversation": [
+            "How could I have watched the Bulls Knicks game on December 21? I'm in 60601."
+          ],
+          "passed": 3,
+          "runs": 3,
+          "pass_3": true,
+          "results": [
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.0,
+              "tokens": 2139,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Bulls\",\"Knicks\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "I couldn't find any data for the Bulls vs. Knicks game on December 21. It seems there might be a limitation in the game schedule information available. Unfortunately, I can't tell you how to watch that game."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 2.7,
+              "tokens": 2135,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Bulls\",\"Knicks\"],\"start_date\":\"2026-12-21\",\"end_date\":\"2026-12-21\"})"
+              ],
+              "answer": "I couldn't find any data for the Bulls vs. Knicks game on December 21. It's unclear if that game was scheduled. Unfortunately, I can't provide you with options for how to watch it."
+            },
+            {
+              "passed": true,
+              "error": null,
+              "failed_checks": [],
+              "seconds": 3.3,
+              "tokens": 2144,
+              "tool_calls": [
+                "search_games({\"league\":\"NBA\",\"teams\":[\"Bulls\",\"Knicks\"],\"start_date\":\"2022-12-21\",\"end_date\":\"2022-12-21\"})"
+              ],
+              "answer": "I couldn't find any data for the Bulls vs. Knicks game on December 21. This means I can't tell if it was scheduled or how to watch it. If you have any other games or dates in mind, feel free to ask!"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
