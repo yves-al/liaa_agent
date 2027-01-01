@@ -21,7 +21,7 @@ from agents import agent as agent_module  # noqa: E402
 from tools import tools as tools_module  # noqa: E402
 from tools import watchmode as watchmode_module  # noqa: E402
 
-NOW = datetime(2026, 12, 31, 18, 0, tzinfo=tools_module.EASTERN)  # a Thursday, 6 PM ET
+NOW = None  # set by call_api: 6 PM ET on the test case's `today`
 EVENTS = json.loads((ROOT / 'evals' / 'watchmode_events.json').read_text())
 
 
@@ -51,6 +51,8 @@ def fake_watchmode(request: httpx2.Request) -> httpx2.Response:
         events = [e for e in events if text in e['name'].lower() or text in (e['league'] or {}).get('name', '').lower()]
     if 'event_ids' in params:
         events = [e for e in events if str(e['id']) == params['event_ids']]
+    # All recorded games are over, but some test cases take place before them.
+    events = [e if datetime.fromisoformat(e['start_time']) < NOW else {**e, 'status': 'scheduled'} for e in events]
     return httpx2.Response(200, json={'events': events, 'total_pages': 1})
 
 
@@ -67,6 +69,8 @@ tools_module.WatchmodeClient = lambda: RealClient(httpx2.MockTransport(fake_watc
 
 def call_api(prompt: str, options: dict, context: dict) -> dict:
     """Have one conversation: each line of the prompt is one message from the user."""
+    global NOW
+    NOW = datetime.fromisoformat(f"{context['vars']['today']}T18:00").replace(tzinfo=tools_module.EASTERN)
     try:
         agent = agent_module.create_agent('watchmode', model=options['config']['model'])
         answers = [agent.ask(question) for question in prompt.strip().splitlines()]

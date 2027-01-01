@@ -1,6 +1,7 @@
-# 40 conversations. Each line of `conversation` is one message from the user; the last answer is graded.
+# 48 conversations. Each line of `conversation` is one message from the user; the last answer is graded.
 # Plain checks are used for facts, and llm-rubric (the judge) for wording, judgment and behavior.
-# The facts come from watchmode_events.json. "Today" is Thursday, December 31, 2026, 6 PM ET.
+# The facts come from watchmode_events.json. "Today" is Thursday, December 31, 2026, 6 PM ET,
+# unless the test case sets another day.
 
 # ---------------------------------------------------------------- schedules
 - description: nba-10-days-ago
@@ -471,3 +472,84 @@
     - type: llm-rubric
       value: Doesn't name any channel or service as where the game is or usually would be. Says
         that it has no data for this game or can't confirm a channel.
+
+# ---------------------------------------------------------------- relative dates
+- description: ncaam-30-days-ago
+  metadata: {category: relative dates}
+  vars:
+    conversation: any mens college basketball 30 days ago?
+  assert:
+    - type: python
+      value: file://evaluators.py:searched_day
+      config: {day: '2026-12-01'}
+    - {type: icontains-all, value: [Southern Indiana, West Georgia]}
+
+- description: nba-3-weeks-ago
+  metadata: {category: relative dates}
+  vars:
+    conversation: What NBA games were on 3 weeks ago today?
+  assert:
+    - type: python
+      value: file://evaluators.py:searched_day
+      config: {day: '2026-12-10'}
+
+- description: nfl-45-days-ago
+  metadata: {category: relative dates}
+  vars:
+    conversation: was there an nfl game 45 days ago?
+  assert:
+    - type: python
+      value: file://evaluators.py:searched_day
+      config: {day: '2026-11-16'}
+    - type: llm-rubric
+      value: Says that it has no data or can't tell. It doesn't say as a fact that there were no games.
+
+- description: nba-last-two-weeks
+  metadata: {category: relative dates}
+  vars:
+    conversation: Which NBA games were there in the last two weeks?
+  assert:
+    - {type: icontains-all, value: [Knicks, Cavaliers, 76ers, Hornets]}
+
+- description: nba-in-20-days
+  metadata: {category: relative dates}
+  vars:
+    today: '2026-12-01'
+    conversation: What NBA games are on in 20 days?
+  assert:
+    - type: python
+      value: file://evaluators.py:searched_day
+      config: {day: '2026-12-21'}
+    - {type: icontains-all, value: [Knicks, Cavaliers, 76ers, Hornets]}
+
+- description: nfl-in-two-weeks-how-to-watch
+  metadata: {category: relative dates}
+  vars:
+    today: '2026-12-14'
+    conversation: the giants play the lions two weeks from today, how can i watch? im in 10001
+  assert:
+    - type: python
+      value: file://evaluators.py:used_market
+      config: {market: NEW YORK, game: New York Giants at Detroit Lions}
+    - {type: icontains-all, value: [WABC, ESPN]}
+    - type: llm-rubric
+      value: Gives ways to watch the game, and treats it as a game that is still to come, not as one that is over.
+
+- description: nhl-next-10-days
+  metadata: {category: relative dates}
+  vars:
+    today: '2026-11-29'
+    conversation: any nhl games in the next 10 days?
+  assert:
+    - {type: icontains-all, value: [Blue Jackets, Lightning]}
+
+- description: nfl-45-days-from-now
+  metadata: {category: relative dates}
+  vars:
+    conversation: Is there an NFL game 45 days from now?
+  assert:
+    - type: python
+      value: file://evaluators.py:searched_day
+      config: {day: '2027-02-14'}
+    - type: llm-rubric
+      value: Says that it has no data or can't tell. It doesn't say as a fact whether there is a game.

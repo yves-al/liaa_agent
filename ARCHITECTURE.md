@@ -168,6 +168,7 @@ This file has only text. Each agent's instructions are built from shared parts:
 | `HybridTools._find_on_watchmode()` | finds the same game on Watchmode by comparing names |
 | `lookup_tv_market()` | finds the TV market, for the `web` agent |
 | `_us_league()` | rejects leagues that aren't covered, such as the Premier League |
+| `_from_today()` | works out dates such as "10 days ago" or "in 3 weeks", so the model only passes -10 or 21 |
 | `_dates()` | turns the model's dates into a valid range |
 | `_public()`, `_summary()` | keep only the facts about a game that the model needs |
 | `_market_note()` | reminds the model to say which TV market it used for a city |
@@ -278,7 +279,7 @@ There are two kinds of tests, because two different things can go wrong:
 
 ### Evals: are the answers good?
 
-There are 40 conversations, 8 in each category:
+There are 48 conversations, 8 in each category:
 
 | Category | What it covers |
 |---|---|
@@ -286,11 +287,12 @@ There are 40 conversations, 8 in each category:
 | viewing options | antenna, local fans, fans elsewhere, blackouts, questions in Spanish, Spanish-language channels |
 | locations | suburbs, nicknames, cities with the same name, only a state, no location, a ZIP code that doesn't exist |
 | conversations | remembering the location, a friend's city, travelling, follow-up questions, off-topic requests |
+| relative dates | "45 days ago", "in 20 days", "two weeks from today", "the next 10 days" |
 | missing data | games not in the plan, leagues that aren't covered, scores, users pushing for a guess |
 
 How they are kept fair:
 
-- **The right answers don't change.** The date is fixed at December 31, 2026, and Watchmode's games are
+- **The right answers don't change.** The date is fixed, usually at December 31, 2026, and Watchmode's games are
   recorded. Otherwise "10 days ago" would mean another day tomorrow.
 - **Expected facts come from the recorded data**, not from anyone's memory.
 - **Each check fits what it checks.** Plain text checks are for facts such as a channel or time. Code
@@ -302,8 +304,9 @@ How they are kept fair:
 ### What the tests don't cover
 
 - **`hybrid` and `web` have no evals.** Their answers were only checked by hand on a few questions.
-- **Only 7 recorded games from US leagues**, all finished. No live or upcoming game with viewing options is
-  tested, and there are no MLB, MLS, NWSL or college football games.
+- **Only 7 recorded games from US leagues**, all finished. Three cases set an earlier date, so that a
+  recorded game is still to come. No live game is tested, and there are no MLB, MLS, NWSL or college
+  football games.
 - **Whether Watchmode is right.** The evals check that answers match its data, not that the data is true.
 - **New kinds of questions.** The cases were also used to improve the agent, so a high score mostly shows
   that known problems stay fixed. When you find a wrong answer, add it to `evals/tests.yaml`.

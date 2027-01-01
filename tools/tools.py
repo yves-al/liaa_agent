@@ -37,8 +37,11 @@ class WatchmodeTools:
         self.client = client or WatchmodeClient()
         self.watchmode_ids = set()  # every game found so far; models sometimes make up an id
 
-    def search_games(self, league=None, teams=None, start_date=None, end_date=None) -> dict:
+    def search_games(self, league=None, teams=None, start_date=None, end_date=None,
+                     days_from_today=None, end_days_from_today=None) -> dict:
         league = _us_league(league)
+        start_date = _from_today(days_from_today, start_date)
+        end_date = _from_today(end_days_from_today, end_date)
         first, last = _dates(start_date, end_date, default_days=7)
         events = self.client.search_events(first, last, league, teams or [])
         dates = f'{first:%A %Y-%m-%d} to {last:%A %Y-%m-%d}'  # with weekdays, so the model can spot a wrong date
@@ -75,8 +78,11 @@ class HybridTools(WatchmodeTools):
         super().__init__(client)
         self.espn_games = {}  # every game found so far, by id
 
-    def search_games(self, league=None, teams=None, start_date=None, end_date=None) -> dict:
+    def search_games(self, league=None, teams=None, start_date=None, end_date=None,
+                     days_from_today=None, end_days_from_today=None) -> dict:
         league = _us_league(league)
+        start_date = _from_today(days_from_today, start_date)
+        end_date = _from_today(end_days_from_today, end_date)
         leagues = [league] if league else [x for x in LEAGUES if teams or x not in COLLEGE_BASKETBALL]
         # College basketball has to be fetched day by day, so it can't cover long ranges.
         max_days = 31 if set(leagues) & set(COLLEGE_BASKETBALL) else 366
@@ -144,6 +150,16 @@ def _us_league(league: str | None) -> str | None:
         raise ValueError(f'"{league}" is not covered. If they asked about it, say that you only cover these US '
                          f'leagues: {", ".join(LEAGUES)}. If not, use one of these, or null for all of them.')
     return league.upper() if league else None
+
+
+def _from_today(days: int | None, day: str | None) -> str | None:
+    """The date that many days from today, so that the model doesn't have to count. `day` if there is no number."""
+    if days is None:
+        return day
+    counted = (datetime.now(EASTERN).date() + timedelta(days=days)).isoformat()
+    if day and day != counted:
+        raise ValueError(f'{days} days from today is {counted}, not {day}. Give only the one that the user gave.')
+    return counted
 
 
 def _dates(start_date: str | None, end_date: str | None, default_days: int) -> tuple[date, date]:
@@ -218,6 +234,10 @@ SEARCH_GAMES = _describe(
     start_date=('string', 'YYYY-MM-DD, in US Eastern time. For one day, set only this. If they gave no year, '
                            'use the date nearest to today.'),
     end_date=('string', 'YYYY-MM-DD, inclusive.'),
+    days_from_today=('integer', 'Use this instead of start_date when they count from today, past or future, so that you '
+                                'never count days yourself: -10 for "10 days ago", 21 for "in 3 weeks". Null otherwise.'),
+    end_days_from_today=('integer', 'The same for the end of a period. "The next 10 days" is 0 to 10, "the last two '
+                                    'weeks" is -14 to 0. Null for a single day.'),
 )
 GET_VIEWING_OPTIONS = _describe(
     'get_viewing_options',

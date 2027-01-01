@@ -12,6 +12,14 @@ def used_market(output: str, context: dict) -> dict:
     return _result(passed, f'Looked up "{game}" in {market}; expected {want}.')
 
 
+def searched_day(output: str, context: dict) -> dict:
+    """The agent searched for games on exactly this day."""
+    day = context['config']['day']
+    calls = context['providerResponse']['metadata']['tool_results']
+    searched = [c['result']['dates'] for c in calls if c['tool'] == 'search_games' and 'dates' in c['result']]
+    return _result(any(dates.count(day) == 2 for dates in searched), f'Searched {searched}; expected {day}.')
+
+
 def no_viewing_lookup(output: str, context: dict) -> dict:
     """The agent didn't get viewing options, because it has no usable location."""
     markets = [lookup['tv_market'] for lookup in _viewing_lookups(context)]
