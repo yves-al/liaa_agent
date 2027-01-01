@@ -21,10 +21,28 @@ implementations to compare:
     .venv/bin/python compare.py                            # every agent, report in results/
     .venv/bin/python -m pytest
 
+## Evals
+
+    .venv/bin/python evals/run.py
+
+This asks the `watchmode` agent 40 test conversations, 3 times each, on `gpt-5.4-mini` and `gpt-4o-mini`.
+It needs Node.js and uses OpenAI credits, but no Watchmode credits. It takes about 3 minutes.
+
+- `evals/tests.yaml`: the test cases and how each one is graded
+- `evals/results.json`: the pass and pass^3 rates overall, by category and by test case, then every answer
+- `evals/results_before.json`: the same from before the agent was improved, to compare with
+- `evals/promptfooconfig.yaml`: the models and the judge
+- `evals/evaluators.py`: checks on which game and TV market the agent looked up
+- `evals/provider.py`: runs the real agent, with Watchmode's data recorded and the date fixed at December 31, 2026
+
+To add a model, copy an entry under `providers` in `promptfooconfig.yaml`. To browse the answers
+next to each other, run `npx promptfoo@0.128.0 view`.
+
 ## How it works
 
 `app.py` creates an `Agent` and passes it each question. The agent lets the model call tools until
 it can answer. All three agents are the same class with a different prompt and different tools.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for diagrams and what each function does.
 
 | File | What it does |
 |---|---|
@@ -36,6 +54,7 @@ it can answer. All three agents are the same class with a different prompt and d
 | `tools/watchmode.py` | requests to Watchmode |
 | `tools/viewing_options.py` | which of a game's channels and services work in a TV market |
 | `tools/dma.py` | ZIP code or city to TV market, from `zip_to_dma` |
+| `tools/states.py` | US states and their ZIP codes |
 
 ## Watchmode plan limits
 

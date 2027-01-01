@@ -69,7 +69,7 @@ def _availability(source: dict, event: dict, dma: str) -> tuple[str, str | None]
         local_dmas = {d for s in event['sources'] if s['location_restriction'] == 'in_market_only' for d in _dmas(s)}
         if dma in local_dmas:
             return NOT_AVAILABLE, "Blacked out: the user is in one of the teams' local markets."
-        return CHECK, "Blacked out in both teams' local markets."
+        return CHECK, "Blacked out, so it does not work, for anyone who lives in either team's local market."
 
     if source['location_restriction'] == 'in_market_only' or source['availability_scope'] == 'local':
         if dma in source_dmas:
@@ -106,7 +106,8 @@ def _tv_channels(event: dict, sources: list[dict], dma: str) -> list[dict]:
         elif name == 'ESPN Unlimited':
             channel['note'] = 'national streaming plan, watched in the ESPN app'
         elif not same_network:
-            channel['note'] = 'area unknown; may be a regional channel for one team'
+            channel['availability'] = CHECK
+            channel['reason'] = "Area unknown. May be a regional channel that the user doesn't get."
         channels[name] = channel
     return list(channels.values())
 

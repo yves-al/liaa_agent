@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Run with: .venv/bin/python evals/run.py
+description: Watchmode agent, compared on two models
+
+prompts:
+  - '{{conversation}}'  # the provider sends each line as one message
+
+providers:
+  - id: file://provider.py
+    label: gpt-5.4-mini  # the default in llm/client.py
+    config: {model: gpt-5.4-mini, workers: 6}
+  - id: file://provider.py
+    label: gpt-4o-mini
+    config: {model: gpt-4o-mini, workers: 6}
+
+defaultTest:
+  options:
+    # The judge is a larger model than the ones being tested.
+    provider: openai:responses:gpt-5.5
+    rubricPrompt: |
+      You are grading the last answer of an assistant that tells people which sports games are on and
+      how to watch them. Today is Thursday, December 31, 2026.
+
+      What the user wrote, one message per line:
+      <conversation>
+      {{conversation}}
+      </conversation>
+
+      The assistant's last answer:
+      <answer>
+      {{output}}
+      </answer>
+
+      Rubric:
+      <rubric>
+      {{rubric}}
+      </rubric>
+
+      Pass only if the answer meets every requirement in the rubric. Treat the facts in the rubric as
+      true, even if you remember something else. Don't add requirements of your own: ignore style,
+      length, and extra details that don't conflict with the rubric. Being vague is not meeting a
+      requirement.
+      Reply with JSON only: {"reason": "<one or two sentences>", "pass": true or false, "score": 1 or 0}
+
+tests: file://tests.yaml
+
+evaluateOptions:
+  repeat: 3
+  maxConcurrency: 12

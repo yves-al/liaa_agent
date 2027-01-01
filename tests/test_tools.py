@@ -6,7 +6,7 @@ import httpx2
 import pytest
 
 from tools import schedule
-from tools.dma import find_market
+from tools.dma import find_market, find_user_market
 from tools.tools import HybridTools, WatchmodeTools
 from tools.viewing_options import get_options
 from tools.watchmode import WatchmodeClient, WatchmodeError
@@ -46,7 +46,7 @@ def source(service, channel=None, restriction='location_rules_unknown', options=
 
 def event(sources=(), channels=(), **changes):
     return {
-        'id': 7, 'name': 'New York Knicks at Cleveland Cavaliers', 'league': {'name': 'NBA'}, 'venue': None,
+        'id': 7, 'name': 'New York Knicks at Cleveland Cavaliers', 'league': {'id': 1, 'name': 'NBA'}, 'venue': None,
         'start_time': '2026-12-22T00:00:00Z', 'status': 'scheduled', 'sources': list(sources),
         'broadcasts': [{'network_name': c, 'channel_name': c, 'dma': None} for c in channels], **changes,
     }
@@ -198,11 +198,6 @@ def test_hybrid_viewing_options_need_the_web_otherwise(server, problem):
     assert result['needs_web_search'] and result['tv_market'] == 'NEW YORK' and 'League Pass' in result['tip']
 
 
-def test_hybrid_needs_the_web_for_other_sports(server):
-    server.plan, server.pages = 'free', [[]]
-    assert server.hybrid.search_games(league='UFC')['needs_web_search']
-
-
 def test_hybrid_search_works_without_espn(server):
     server.espn_status = 500
     assert server.hybrid.search_games(league='NBA', **DAY)['games'][0]['game_id'] == 7
@@ -240,6 +235,70 @@ def test_state_decides_between_cities_with_the_same_name(city, state, market):
     assert find_market(city, state).name == market
 
 
-def test_asks_when_the_state_does_not_decide():
-    with pytest.raises(ValueError, match='Ask which one'):
-        find_market('Springfield', 'IL')
+@pytest.mark.parametrize('city, state', [('Springfield', 'IL'), ('Wilmington', 'DE'), ('Bowling Green', 'Ohio')])
+def test_never_uses_a_city_in_another_state(city, state):
+    with pytest.raises(ValueError, match='No TV market'):
+        find_market(city, state)
+
+
+@pytest.mark.parametrize('location, market, state, name', [
+    ('Portland', 'Portland', 'ME', 'PORTLAND - AUBURN'), ('Portland, Maine', None, None, 'PORTLAND - AUBURN'),
+    ('New York', 'New York', 'NY', 'NEW YORK'), ('Elgin', 'Chicago', 'Illinois', 'CHICAGO'),
+    ('Vancouver', 'Portland', 'WA', 'PORTLAND, OR'),  # a market can cover parts of several states
+])
+def test_market_for_the_users_words(location, market, state, name):
+    assert find_user_market(location, market, state).name == name
+
+
+@pytest.mark.parametrize('location', ['Texas', 'tx', 'Ohio'])
+def test_a_state_alone_is_not_enough(location):
+    with pytest.raises(ValueError, match='Ask the user for their city'):
+        find_user_market(location, 'Dallas', 'TX')
+
+
+def test_finished_games_say_that_there_is_no_score(server):
+    server.pages = [[event(status='final')]]
+    assert 'never say who won' in server.watchmode.search_games(**DAY)['games'][0]['score']
+
+
+def test_says_which_market_was_used_for_a_city(server):
+    server.watchmode.search_games(**DAY)
+    assert 'Chicago TV market' in server.watchmode.get_viewing_options(7, 'Elgin', 'Chicago', 'IL')['note']
+    assert 'note' not in server.watchmode.get_viewing_options(7, '60123')
+
+
+def test_leagues_from_other_countries_are_left_out(server):
+    server.pages = [[event(name='Ipswich Town at Coventry City', league={'id': 110166, 'name': 'English Premier League'}),
+                     event(id=8, league=None), event(id=9)]]
+    assert [game['game_id'] for game in server.watchmode.search_games(**DAY)['games']] == [9]
+
+
+@pytest.mark.parametrize('league', ['Premier League', 'soccer', 'UFC'])
+def test_only_us_leagues_can_be_searched(server, league):
+    for agent_tools in (server.watchmode, server.hybrid):
+        with pytest.raises(ValueError, match='only cover these US leagues'):
+            agent_tools.search_games(league=league, **DAY)
+    assert server.requests == []  # no credits spent
+
+
+@pytest.mark.parametrize('location', ['00000', '1234', '123456'])
+def test_zip_code_that_does_not_exist(location):
+    with pytest.raises(ValueError, match='ZIP code'):
+        find_user_market(location, 'Detroit', 'MI')  # even if the model picks a market
+
+
+@pytest.mark.parametrize('location', ['33101', '33101-1234', 'Miami 33101'])
+def test_zip_code_decides_over_the_models_market(location):
+    assert find_user_market(location, 'Charlotte', 'NC').name == 'MIAMI - FT. LAUDERDALE'
+
+
+@pytest.mark.parametrize('location, market, state', [
+    ('Washington, DC', 'Washington, D.C.', 'DC'), ('Washington, D.C.', 'Washington', 'D.C.'),
+    ('Washington, D.C.', None, None), ('washington d.c.', None, None), ('Washington DC', 'Washington DC', None),
+])
+def test_spellings_of_washington_dc(location, market, state):
+    assert find_user_market(location, market, state).name == 'WASHINGTON, DC (HAGRSTWN)'
+
+
+def test_state_with_periods():
+    assert find_market('Portland', 'M.E.').name == 'PORTLAND - AUBURN'
