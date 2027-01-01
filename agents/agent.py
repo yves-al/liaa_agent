@@ -63,16 +63,19 @@ class Agent:
         return self.prompt.format(
             now=now.strftime('%A, %B %d, %Y, %I:%M %p ET'),
             weekend=weekend_of(now.date()),
-            location=self.location or 'not given yet',
+            calendar=days_around(now.date()),
+            location=self.location or 'not given yet. If they ask how to watch a game, ask for their ZIP code or city',
         )
 
     def _run_tool(self, name: str, arguments: str, messages: list) -> dict:
         self._log(f'{name}({arguments})')
         try:
-            arguments = json.loads(arguments)
+            # Some models write "null" instead of null.
+            arguments = {k: None if v == 'null' else v for k, v in json.loads(arguments).items()}
             if 'location' in arguments:
                 self._check_location(arguments['location'], messages)
             result = self.functions[name](**arguments)
+            result.update(self._check_year(arguments.get('start_date'), messages))
             if 'location' in arguments:
                 self.location = arguments['location']  # it worked, so remember it for the next questions
             return result
@@ -82,10 +85,20 @@ class Agent:
 
     def _check_location(self, location: str | None, messages: list) -> None:
         """Models sometimes make up a location, which would give channels for the wrong place."""
-        said = [m['content'] for m in messages if isinstance(m, dict) and m.get('role') == 'user']
         city_or_zip = (location or '').split(',')[0].strip().lower()
-        if not city_or_zip or city_or_zip not in ' '.join([self.location or '', *said]).lower():
-            raise ValueError("The user hasn't given this location. Ask for their ZIP code or city if you need it.")
+        if not city_or_zip or city_or_zip not in f'{self.location} {_user_text(messages)}'.lower():
+            raise ValueError("This is not a location the user gave. If they gave one, call this again with it, exactly "
+                             'as they wrote it. If not, ask for their ZIP code or city.')
+
+    def _check_year(self, start_date: str | None, messages: list) -> dict:
+        """Models sometimes pick a wrong year when the user gave none, and then find no games."""
+        today = datetime.now(EASTERN).date()
+        if not start_date or abs((date.fromisoformat(start_date) - today).days) <= 183:
+            return {}
+        if start_date[:4] in _user_text(messages):
+            return {}
+        return {'check_the_year': f"Today is {today}, and the user didn't say {start_date[:4]}. Unless they meant that "
+                                  'year, search again with the same date nearest to today.'}
 
     def _log_web_searches(self, response) -> None:
         for item in response.output:
@@ -126,6 +139,17 @@ def weekend_of(today: date) -> str:
     sunday = today + timedelta(days=6 - today.weekday())
     friday = sunday - timedelta(days=2)
     return f'{max(today, friday)} to {sunday}'
+
+
+def days_around(today: date) -> str:
+    """The dates from a week ago to a week ahead. Models get weekdays wrong on their own."""
+    def dates(first, last):
+        return ', '.join(f'{today + timedelta(days=n):%A %Y-%m-%d}' for n in range(first, last + 1))
+    return f'Last 7 days: {dates(-7, -1)}. Today: {dates(0, 0)}. Next 7 days: {dates(1, 7)}'
+
+
+def _user_text(messages: list) -> str:
+    return ' '.join(m['content'] for m in messages if isinstance(m, dict) and m.get('role') == 'user')
 
 
 def _final_text(response) -> str:

@@ -1,11 +1,11 @@
 import json
-from datetime import date
+from datetime import date, timedelta
 from types import SimpleNamespace as Obj
 
 import pytest
 
 from agents import agent as agent_module
-from agents.agent import MAX_STEPS, Agent, weekend_of
+from agents.agent import MAX_STEPS, Agent, days_around, weekend_of
 
 
 def message(*texts):
@@ -97,7 +97,7 @@ def test_location_is_remembered_for_the_next_question(model):
     model.responses = [tool_call(location='10001'), message('ok')]
     agent.ask('how do i watch the knicks, im in 10001')
     agent.ask('and the giants?')
-    assert model.requests[0].instructions.endswith('not given yet')
+    assert 'not given yet' in model.requests[0].instructions
     assert model.requests[-1].instructions.endswith('10001')
 
 
@@ -132,3 +132,26 @@ def test_web_search_without_details_is_logged(model):
 ])
 def test_weekend(today, expected):
     assert weekend_of(today) == expected
+
+
+def test_calendar():
+    past, today, future = days_around(date(2026, 12, 31)).split('. ')
+    assert past.startswith('Last 7 days: Thursday 2026-12-24') and 'Monday 2026-12-28' in past
+    assert today == 'Today: Thursday 2026-12-31'
+    assert 'Monday 2027-01-04' in future and future.endswith('Thursday 2027-01-07')
+
+
+@pytest.mark.parametrize('days_away, user_gives_year, warned', [
+    (300, False, True), (-400, False, True), (300, True, False), (100, False, False), (0, False, False),
+])
+def test_warns_about_a_year_the_user_did_not_give(model, days_away, user_gives_year, warned):
+    day = (date.today() + timedelta(days=days_away)).isoformat()
+    model.responses = [tool_call(start_date=day), message('ok')]
+    make_agent().ask(f'any games {day if user_gives_year else "then"}?')
+    assert ('check_the_year' in tool_result(model)) == warned
+
+
+def test_null_written_as_text(model):
+    model.responses = [tool_call(league='null', teams=['Knicks']), message('ok')]
+    make_agent().ask('hi')
+    assert tool_result(model) == {'league': None, 'teams': ['Knicks']}

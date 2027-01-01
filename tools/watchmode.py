@@ -67,15 +67,12 @@ class WatchmodeClient:
         return self.get_json('/live-coverage')['access_level'] == 'free'  # costs no credits
 
     def search_events(self, first: date, last: date, league: str | None, teams: list[str]) -> list[dict]:
-        """Games from first to last (Eastern dates) in a league, involving every one of `teams`."""
+        """Games from first to last (Eastern dates) in one US league or all of them, involving every one of `teams`."""
         filters = {}
-        words = list(teams)
-        if league in LEAGUE_IDS:
+        if league:
             filters['league_ids'] = LEAGUE_IDS[league]
-        elif league:
-            words.append(league)
-        if words:
-            filters['search'] = words[0]  # the API takes one phrase; the rest are checked below
+        if teams:
+            filters['search'] = teams[0]  # the API takes one phrase; the rest are checked below
 
         end = last + timedelta(days=1)
         events = self._get_events(
@@ -85,8 +82,9 @@ class WatchmodeClient:
         )
 
         def matches(event: dict) -> bool:
-            text = f"{event['name']} {(event['league'] or {}).get('name')}".lower()
-            return all(word.lower() in text for word in words[1:])
+            # Watchmode also has leagues from other countries.
+            is_us_league = event['league'] and event['league']['id'] in LEAGUE_IDS.values()
+            return is_us_league and all(team.lower() in event['name'].lower() for team in teams[1:])
 
         return [event for event in events if matches(event)]
 

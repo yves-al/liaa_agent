@@ -10,7 +10,7 @@ from datetime import date, datetime, timedelta
 import httpx2
 
 from tools import schedule
-from tools.dma import find_market
+from tools.dma import Market, find_user_market
 from tools.schedule import COLLEGE_BASKETBALL, EASTERN, LEAGUES, format_time
 from tools.viewing_options import get_options
 from tools.watchmode import WatchmodeClient, WatchmodeError
@@ -38,25 +38,34 @@ class WatchmodeTools:
         self.watchmode_ids = set()  # every game found so far; models sometimes make up an id
 
     def search_games(self, league=None, teams=None, start_date=None, end_date=None) -> dict:
+        league = _us_league(league)
         first, last = _dates(start_date, end_date, default_days=7)
         events = self.client.search_events(first, last, league, teams or [])
+        dates = f'{first:%A %Y-%m-%d} to {last:%A %Y-%m-%d}'  # with weekdays, so the model can spot a wrong date
         if not events and self.client.is_free_plan:
             # An empty list would make the model say that no games are scheduled.
-            return {'status': 'NO_DATA', 'meaning': 'This Watchmode plan only includes about 25 sample games, '
-                                                    'so it is unknown whether any games are scheduled.'}
+            return {
+                'dates': dates,
+                'status': 'NO_DATA',
+                'meaning': 'This Watchmode plan only includes about 25 sample games, so it is unknown whether any games '
+                           'are scheduled.',
+            }
         self.watchmode_ids.update(event['id'] for event in events)
-        return {
-            'dates': f'{first} to {last}',
-            'list_is_complete': not self.client.is_free_plan,
+        result = {
+            'dates': dates,
             'games': [_summary(event) for event in sorted(events, key=lambda e: e['start_time'])],
+            'how_to_watch': 'Not listed here. Only get_viewing_options has it, also for finished games.',
         }
+        if self.client.is_free_plan:
+            result['note'] = 'This list may be missing games. Say so when you list games.'
+        return result
 
     def get_viewing_options(self, game_id, location, market=None, state=None) -> dict:
         if game_id not in self.watchmode_ids:
             raise ValueError('Unknown game_id. Only use one that search_games returned.')
-        tv_market = find_market(market or location, state)
+        tv_market = find_user_market(location, market, state)
         event = self.client.get_event(game_id)
-        return {'game': _summary(event), **get_options(event, tv_market)}
+        return {'game': _summary(event), **get_options(event, tv_market), **_market_note(location, tv_market)}
 
 
 class HybridTools(WatchmodeTools):
@@ -67,10 +76,7 @@ class HybridTools(WatchmodeTools):
         self.espn_games = {}  # every game found so far, by id
 
     def search_games(self, league=None, teams=None, start_date=None, end_date=None) -> dict:
-        league = league.upper() if league else None
-        if league and league not in LEAGUES:
-            return self._search_without_espn(league, teams, start_date, end_date)
-
+        league = _us_league(league)
         leagues = [league] if league else [x for x in LEAGUES if teams or x not in COLLEGE_BASKETBALL]
         # College basketball has to be fetched day by day, so it can't cover long ranges.
         max_days = 31 if set(leagues) & set(COLLEGE_BASKETBALL) else 366
@@ -82,7 +88,10 @@ class HybridTools(WatchmodeTools):
         try:
             games = schedule.get_games(leagues, first, last, teams or [])
         except httpx2.HTTPError:
-            return self._search_without_espn(league, teams, start_date, end_date)
+            result = super().search_games(league, teams, start_date, end_date)
+            if not result.get('games') or self.client.is_free_plan:  # the free plan misses most games
+                result['needs_web_search'] = True
+            return result
         self.espn_games.update({game['game_id']: game for game in games})
 
         listed = games[:5 if finding_next_game else MAX_GAMES_LISTED]
@@ -98,23 +107,18 @@ class HybridTools(WatchmodeTools):
             notes.append('College basketball is not included. Say so; search NCAAM or NCAAW to list it.')
         return {'dates': f'{first} to {last}', 'games': [_public(game) for game in listed], 'notes': notes}
 
-    def _search_without_espn(self, league, teams, start_date, end_date) -> dict:
-        result = super().search_games(league, teams, start_date, end_date)
-        if not result.get('games'):
-            result['needs_web_search'] = True
-        return result
-
     def get_viewing_options(self, game_id, location, market=None, state=None) -> dict:
         if game_id not in self.espn_games:
             return super().get_viewing_options(game_id, location, market, state)
         game = self.espn_games[game_id]
-        tv_market = find_market(market or location, state)
+        tv_market = find_user_market(location, market, state)
         event = self._find_on_watchmode(game)
         if event:
-            return {'game': _summary(event), **get_options(event, tv_market)}
+            return {'game': _summary(event), **get_options(event, tv_market), **_market_note(location, tv_market)}
         return {
             'game': _public(game),
             'tv_market': tv_market.name,
+            **_market_note(location, tv_market),
             'tip': WATCH_TIPS.get(game['league']),
             'needs_web_search': True,
         }
@@ -132,7 +136,14 @@ class HybridTools(WatchmodeTools):
 
 
 def lookup_tv_market(location, market=None, state=None) -> dict:
-    return {'tv_market': find_market(market or location, state).name, 'needs_web_search': True}
+    return {'tv_market': find_user_market(location, market, state).name, 'needs_web_search': True}
+
+
+def _us_league(league: str | None) -> str | None:
+    if league and league.upper() not in LEAGUES:
+        raise ValueError(f'"{league}" is not covered. If they asked about it, say that you only cover these US '
+                         f'leagues: {", ".join(LEAGUES)}. If not, use one of these, or null for all of them.')
+    return league.upper() if league else None
 
 
 def _dates(start_date: str | None, end_date: str | None, default_days: int) -> tuple[date, date]:
@@ -151,9 +162,15 @@ def _public(game: dict) -> dict:
     return {key: value for key, value in game.items() if key not in ('time', 'search_text')}
 
 
+def _market_note(location: str, market: Market) -> dict:
+    if any(character.isdigit() for character in location):
+        return {}  # a ZIP code is in exactly one market, so nothing was assumed
+    return {'note': f'Tell the user that you used the {market.name.title()} TV market.'}
+
+
 def _summary(event: dict) -> dict:
     """The main facts of a Watchmode event."""
-    return {
+    summary = {
         'game_id': event['id'],
         'name': event['name'],
         'league': event['league']['name'] if event['league'] else None,
@@ -161,6 +178,10 @@ def _summary(event: dict) -> dict:
         'status': event['status'],
         'venue': event['venue'],
     }
+    if event['status'] == 'final':
+        # Without this, models make up a winner.
+        summary['score'] = 'Not in this data. Say that you do not have the result; never say who won.'
+    return summary
 
 
 # --- Descriptions of the tools for the model
@@ -191,10 +212,11 @@ LOCATION = {
 SEARCH_GAMES = _describe(
     'search_games',
     "Find games. Leave out the dates to find a team's next games, or all games in the next 7 days.",
-    league=('string', f'One of {", ".join(LEAGUES)}, or null for all of them. For anything else, its name, e.g. UFC.'),
+    league=('string', f'One of {", ".join(LEAGUES)}, or null if they named none.'),
     teams=('array', 'Official team nicknames, e.g. "Cavaliers", not "Cavs". Two teams finds games between them. '
                     'A single city, e.g. "Chicago", finds its teams and games played there.'),
-    start_date=('string', 'YYYY-MM-DD, in US Eastern time. For one day, set only this.'),
+    start_date=('string', 'YYYY-MM-DD, in US Eastern time. For one day, set only this. If they gave no year, '
+                           'use the date nearest to today.'),
     end_date=('string', 'YYYY-MM-DD, inclusive.'),
 )
 GET_VIEWING_OPTIONS = _describe(

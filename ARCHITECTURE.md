@@ -1,6 +1,7 @@
 # Architecture
 
-This program answers two kinds of questions about US sports:
+This program answers two kinds of questions about US leagues (NFL, NBA, WNBA, NHL, MLB, MLS, NWSL, and
+college football and basketball):
 
 1. **Which games are on?** ("any NFL tonight?")
 2. **How can I watch this game from where I live?** ("how do I watch it? I'm in 60123")
@@ -93,7 +94,7 @@ flowchart TD
     F --> G
 ```
 
-If ESPN fails, `search_games` tries Watchmode, and then the web in the same way.
+If ESPN fails, `search_games` tries Watchmode. It then also searches the web if Watchmode found nothing or is on the free plan, which misses most games.
 
 ### What the agent remembers
 
@@ -128,11 +129,13 @@ Names starting with `_` are helpers that are only used inside their own file.
 |---|---|
 | `create_agent()` | **start reading here**: picks the instructions and tools for an agent |
 | `Agent.ask()` | **the heart of the program**: answers one question by running the loop above |
-| `Agent._instructions()` | fills in today's date, this weekend's dates and the location |
+| `Agent._instructions()` | fills in today's date, the dates around it and the location |
 | `Agent._run_tool()` | runs a tool, remembers the location, and turns errors into a message for the model |
 | `Agent._check_location()` | rejects a location the user never gave, because models sometimes make one up |
+| `Agent._check_year()` | adds a hint when the model picked a far-away year that the user didn't mention |
 | `Agent._log_web_searches()`, `Agent._log()` | keep a list of tool calls, shown with `-v` |
-| `weekend_of()` | works out this weekend's dates |
+| `weekend_of()`, `days_around()` | work out this weekend's dates, and the weekdays of the days around today |
+| `_user_text()` | everything the user has written so far |
 | `_final_text()` | takes the answer out of the model's response and cleans it up |
 
 ### `agents/prompts.py`: the instructions
@@ -162,11 +165,12 @@ This file has only text. Each agent's instructions are built from shared parts:
 | `WatchmodeTools.get_viewing_options()` | finds ways to watch a game on Watchmode |
 | `HybridTools.search_games()` | finds games on ESPN |
 | `HybridTools.get_viewing_options()` | uses Watchmode if it has the game, otherwise asks for a web search |
-| `HybridTools._search_without_espn()` | the fallback for when ESPN fails or doesn't cover the sport |
 | `HybridTools._find_on_watchmode()` | finds the same game on Watchmode by comparing names |
 | `lookup_tv_market()` | finds the TV market, for the `web` agent |
+| `_us_league()` | rejects leagues that aren't covered, such as the Premier League |
 | `_dates()` | turns the model's dates into a valid range |
 | `_public()`, `_summary()` | keep only the facts about a game that the model needs |
+| `_market_note()` | reminds the model to say which TV market it used for a city |
 | `_describe()` | builds a tool's description for the model |
 
 `HybridTools` is based on `WatchmodeTools`, so it can fall back to it. The descriptions the model
@@ -187,7 +191,7 @@ the file. `WATCH_TIPS` has extra advice for each league.
 
 | Function | What it does |
 |---|---|
-| `WatchmodeClient.search_events()` | finds games |
+| `WatchmodeClient.search_events()` | finds games in one US league or in all of them, and leaves out other countries' leagues |
 | `WatchmodeClient.get_event()` | gets one game with all its channels and streaming services |
 | `WatchmodeClient.is_free_plan` | whether the key is on the free plan, which has only sample games |
 | `WatchmodeClient.get_json()` | sends a request, and retries if Watchmode has a problem |
@@ -217,8 +221,19 @@ A **DMA** is a TV market: an area that gets the same local channels. For example
 
 | Function | What it does |
 |---|---|
-| `find_market()` | turns a ZIP code or city into a TV market; if it is unclear, tells the model to ask |
+| `find_user_market()` | finds the market for what the user wrote; a ZIP code always decides. For a state alone or a ZIP code that doesn't exist, it tells the model to ask |
+| `find_market()` | turns a ZIP code or city, and optionally a state, into a TV market |
+| `_cities()` | splits a market name such as "DALLAS - FT. WORTH" into its cities |
 | `_letters_only()` | simplifies names so they can be compared |
+
+### `tools/states.py`: US states
+
+| Function | What it does |
+|---|---|
+| `find_state()` | recognizes a state's name or abbreviation |
+| `state_of_zip()` | tells which state a ZIP code is in |
+
+`dma.py` uses these to tell Portland, Maine from Portland, Oregon.
 
 ### `tests/`
 
@@ -227,13 +242,71 @@ A **DMA** is a TV market: an area that gets the same local channels. For example
 | `test_agent.py` | the loop, using a fake model |
 | `test_tools.py` | the tools, using fake ESPN and Watchmode servers |
 
-The tests need no internet and use no credits. They don't check how good the model's answers are;
-use `evals/` for that.
+The tests need no internet and use no credits. See
+[What the tests take into account](#what-the-tests-take-into-account).
 
 ### `evals/`
 
 Grades the `watchmode` agent's answers with [promptfoo](https://promptfoo.dev). `run.py` starts it and writes
 `results.json`. See [README.md](README.md#evals).
+
+## What the tests take into account
+
+There are two kinds of tests, because two different things can go wrong:
+
+| | Unit tests (`tests/`) | Evals (`evals/`) |
+|---|---|---|
+| Question | Does the code work? | Are the answers good? |
+| Model | fake | real |
+| ESPN and Watchmode | fake | Watchmode recorded, ESPN not used |
+| Result | always the same | can change from run to run |
+| Takes | under a second, free | about 3 minutes, uses OpenAI credits |
+
+### Unit tests: does the code work?
+
+- **Mistakes that models make:** a made-up location, a wrong year, a wrong league, or "null" as text.
+- **Places that are easy to mix up:** cities with the same name in different states, a state without a
+  city, ZIP codes that don't exist, and spellings such as "D.C.".
+- **What is available where:** local stations, regional channels, blackouts, and services that only
+  look free.
+- **Services that fail:** Watchmode errors and retries, ESPN being down, and results on several pages.
+- **Missing data:** an empty result on the free plan isn't reported as "no games", and finished games
+  say that the score is missing.
+- **Only US leagues:** other leagues can't be searched, and don't show up in results.
+- **The conversation:** the location is remembered only if it worked, a failed question isn't kept, and
+  the model has to answer in the end.
+
+### Evals: are the answers good?
+
+There are 40 conversations, 8 in each category:
+
+| Category | What it covers |
+|---|---|
+| schedules | several sports and leagues, "10 days ago", weekdays, slang, other time zones, incomplete lists |
+| viewing options | antenna, local fans, fans elsewhere, blackouts, questions in Spanish, Spanish-language channels |
+| locations | suburbs, nicknames, cities with the same name, only a state, no location, a ZIP code that doesn't exist |
+| conversations | remembering the location, a friend's city, travelling, follow-up questions, off-topic requests |
+| missing data | games not in the plan, leagues that aren't covered, scores, users pushing for a guess |
+
+How they are kept fair:
+
+- **The right answers don't change.** The date is fixed at December 31, 2026, and Watchmode's games are
+  recorded. Otherwise "10 days ago" would mean another day tomorrow.
+- **Expected facts come from the recorded data**, not from anyone's memory.
+- **Each check fits what it checks.** Plain text checks are for facts such as a channel or time. Code
+  checks that the right game and TV market were looked up. A larger model judges wording and behavior.
+- **Every case runs 3 times**, because a model can answer the same question differently. The pass^3 rate
+  counts only the cases that passed all 3 times.
+- **Two models are compared**, so it is clear whether a problem comes from the model or from the code.
+
+### What the tests don't cover
+
+- **`hybrid` and `web` have no evals.** Their answers were only checked by hand on a few questions.
+- **Only 7 recorded games from US leagues**, all finished. No live or upcoming game with viewing options is
+  tested, and there are no MLB, MLS, NWSL or college football games.
+- **Whether Watchmode is right.** The evals check that answers match its data, not that the data is true.
+- **New kinds of questions.** The cases were also used to improve the agent, so a high score mostly shows
+  that known problems stay fixed. When you find a wrong answer, add it to `evals/tests.yaml`.
 
 ## Four ideas that explain most of the code
 
@@ -242,7 +315,8 @@ Grades the `watchmode` agent's answers with [promptfoo](https://promptfoo.dev). 
 - **`needs_web_search`.** A tool adds this to its result when it couldn't find enough. The agent then
   makes the model search the web, because models often stop too early.
 - **The model isn't trusted with facts.** The code rejects locations and game ids that the model made
-  up. The instructions also tell it to use only what the tools return.
+  up, and questions its dates if the year looks wrong. Results also say what is missing, such as
+  the score, because models otherwise fill the gap. The instructions also tell it to use only what the tools return.
 - **"No data" isn't "no games".** On Watchmode's free plan an empty result may only mean that the
   game isn't in the sample, so the tool returns `NO_DATA`.
 
