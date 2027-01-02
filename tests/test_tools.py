@@ -1,5 +1,6 @@
 """Tests for the tools, with ESPN and Watchmode replaced by a fake server."""
 
+from datetime import datetime, timedelta
 from types import SimpleNamespace as Obj
 
 import httpx2
@@ -302,3 +303,26 @@ def test_spellings_of_washington_dc(location, market, state):
 
 def test_state_with_periods():
     assert find_market('Portland', 'M.E.').name == 'PORTLAND - AUBURN'
+
+
+@pytest.mark.parametrize('start, end, first, last', [
+    (-10, None, -10, -10), (45, None, 45, 45), (0, None, 0, 0),  # one day, past or future
+    (-14, 0, -14, 0), (0, 10, 0, 10), (None, 10, 0, 10),  # a period
+])
+def test_days_from_today(server, start, end, first, last):
+    today = datetime.now(schedule.EASTERN).date()
+    first, last = today + timedelta(days=first), today + timedelta(days=last)
+    for agent_tools, date_format in (server.watchmode, '%A %Y-%m-%d'), (server.hybrid, '%Y-%m-%d'):
+        result = agent_tools.search_games(league='NBA', days_from_today=start, end_days_from_today=end)
+        assert result['dates'] == f'{first:{date_format}} to {last:{date_format}}'
+
+
+def test_days_from_today_works_without_espn(server):
+    server.espn_status = 500
+    day = datetime.now(schedule.EASTERN).date() + timedelta(days=21)
+    assert str(day) in server.hybrid.search_games(league='NBA', days_from_today=21)['dates']
+
+
+def test_date_and_days_from_today_must_agree(server):
+    with pytest.raises(ValueError, match='not 2020-01-01'):
+        server.watchmode.search_games(start_date='2020-01-01', days_from_today=-10)

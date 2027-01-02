@@ -25,7 +25,7 @@ implementations to compare:
 
     .venv/bin/python evals/run.py
 
-This asks the `watchmode` agent 40 test conversations, 3 times each, on `gpt-5.4-mini` and `gpt-4o-mini`.
+This asks the `watchmode` agent 48 test conversations, 3 times each, on `gpt-5.4-mini` and `gpt-4o-mini`.
 It needs Node.js and uses OpenAI credits, but no Watchmode credits. It takes about 3 minutes.
 
 - `evals/tests.yaml`: the test cases and how each one is graded
@@ -33,7 +33,7 @@ It needs Node.js and uses OpenAI credits, but no Watchmode credits. It takes abo
 - `evals/results_before.json`: the same from before the agent was improved, to compare with
 - `evals/promptfooconfig.yaml`: the models and the judge
 - `evals/evaluators.py`: checks on which game and TV market the agent looked up
-- `evals/provider.py`: runs the real agent, with Watchmode's data recorded and the date fixed at December 31, 2026
+- `evals/provider.py`: runs the real agent, with Watchmode's data recorded and the date fixed, usually at December 31, 2026
 
 To add a model, copy an entry under `providers` in `promptfooconfig.yaml`. To browse the answers
 next to each other, run `npx promptfoo@0.128.0 view`.

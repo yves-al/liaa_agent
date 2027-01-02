@@ -14,12 +14,14 @@ providers:
     config: {model: gpt-4o-mini, workers: 6}
 
 defaultTest:
+  vars:
+    today: '2026-12-31'  # a Thursday; some test cases set another day
   options:
     # The judge is a larger model than the ones being tested.
     provider: openai:responses:gpt-5.5
     rubricPrompt: |
       You are grading the last answer of an assistant that tells people which sports games are on and
-      how to watch them. Today is Thursday, December 31, 2026.
+      how to watch them. Today is {{today}}.
 
       What the user wrote, one message per line:
       <conversation>
